@@ -16,7 +16,7 @@ export const EMPLOYERS: Employer[] = [
     location: "Galway and Clare", employees: 780, tier: 5, memberSince: "Member for 16 months", renewal: "19 Feb", membershipStatus: "active", verified: true,
     contact: "Gemma Rooney", contactRole: "Head of People", hotels: 5, spendYtd: 74100, placementsYtd: 9, engagement: 84, health: "healthy",
     note: "Highest placement volume in the west." },
-  { id: "e-larchfield", name: "Larchfield Castle Estate", short: "Larchfield", initials: "LC", tint: "#c8b4f0", sector: "Hotels", industry: "Hospitality",
+  { id: "e-larchfield", name: "Larchfield Castle Estate", short: "Larchfield", initials: "LC", tint: "#8fd3ff", sector: "Hotels", industry: "Hospitality",
     location: "Co. Wicklow", employees: 160, tier: 3, memberSince: "Member for 10 months", renewal: "8 Sep", membershipStatus: "active", verified: true,
     contact: "Hugh Carberry", contactRole: "General Manager", hotels: 1, spendYtd: 12700, placementsYtd: 2, engagement: 76, health: "healthy",
     note: "Interviewing for a deputy general manager." },
@@ -61,7 +61,7 @@ export const EMPLOYER_TEAM = [
   { name: "Rachel Moran", role: "HR Director", access: "Admin", initials: "RM", tint: "#9fb4ff", lastActive: "Now" },
   { name: "Conall Hegarty", role: "Interim General Manager", access: "Hiring manager", initials: "CH", tint: "#7fe0d2", lastActive: "1 h ago" },
   { name: "Deirdre Foley", role: "Finance Director", access: "Offer approver", initials: "DF", tint: "#e6c78a", lastActive: "Yesterday" },
-  { name: "Ian Mulligan", role: "Head of Rooms", access: "Interviewer", initials: "IM", tint: "#c8b4f0", lastActive: "3 days ago" },
+  { name: "Ian Mulligan", role: "Head of Rooms", access: "Interviewer", initials: "IM", tint: "#8fd3ff", lastActive: "3 days ago" },
 ];
 
 const GM_REQ = ["P&L ownership", "Team leadership", "Owner and stakeholder relations", "Commercial strategy", "Revenue management"];

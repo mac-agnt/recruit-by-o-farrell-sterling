@@ -107,11 +107,11 @@ export default function MarketIntel() {
       <Grid cols="rc-g2">
         <Card title="Salary bands by region" sub="Hotel general manager and deputy general manager, base salary" action={<DemoTag />}>
           <Bands min={60000} max={180000}
-            legend={[{ name: "Deputy general manager", color: "var(--teal, #16B8A6)" }, { name: "General manager", color: "var(--accent)" }]}
+            legend={[{ name: "Deputy general manager", color: "var(--teal)" }, { name: "General manager", color: "var(--accent)" }]}
             rows={GEO_SALARY.map(r => ({
               key: r.region, label: r.region, sub: "DGM " + shortRange(r.dgm) + ", regional index " + r.index.toFixed(2),
               bands: [
-                { name: "Deputy general manager", range: [r.dgm[0], r.dgm[1]] as [number, number], color: "var(--teal, #16B8A6)" },
+                { name: "Deputy general manager", range: [r.dgm[0], r.dgm[1]] as [number, number], color: "var(--teal)" },
                 { name: "General manager", range: [r.gm[0], r.gm[1]] as [number, number], color: "var(--accent)" },
               ],
               right: shortRange(r.gm),
@@ -120,10 +120,10 @@ export default function MarketIntel() {
 
         <Card title="Benchmarks by role family" sub={"Average market range and current salary across the " + people.length + " sample profiles. Select a family to see who is in it."} action={<DemoTag />}>
           <Bands min={40000} max={160000}
-            legend={[{ name: "Average market range", color: "linear-gradient(90deg, #4263EB, var(--teal, #16B8A6))" }, { name: "Average current salary", color: "var(--ink)", marker: true }]}
+            legend={[{ name: "Average market range", color: "linear-gradient(90deg, var(--accent), var(--teal))" }, { name: "Average current salary", color: "var(--ink)", marker: true }]}
             rows={families.map(f => ({
               key: f.id, label: f.label, sub: f.list.length + " profiles, current average " + eurK(f.current),
-              bands: [{ name: "Average market range", range: f.market, color: "linear-gradient(90deg, #4263EB, var(--teal, #16B8A6))" }],
+              bands: [{ name: "Average market range", range: f.market, color: "linear-gradient(90deg, var(--accent), var(--teal))" }],
               marker: { name: "Average current salary", value: f.current },
               right: shortRange(f.market), active: f.id === selected?.id, onClick: () => setFam(f.id),
             }))} />
@@ -158,7 +158,7 @@ export default function MarketIntel() {
         <Card title="Time to shortlist" sub={SCENARIO_CAPTION + ". Median hours from vacancy posted to first shortlist."} action={<DemoTag />}>
           <LineChart height={214} labels={MONTHS} yMin={0} yMax={12}
             yFormat={v => (Number.isInteger(v) ? String(v) : v.toFixed(1)) + " h"}
-            series={[{ name: "Hours to shortlist", values: hours, color: "var(--teal, #16B8A6)", area: true }]} />
+            series={[{ name: "Hours to shortlist", values: hours, color: "var(--teal)", area: true }]} />
           <div style={{ fontSize: 12, color: "var(--dim)", marginTop: 10, lineHeight: 1.5 }}>
             Down from {hours[0]} hours in month 1 to {hours[hours.length - 1]}, as ranked matches and verified profiles replace manual screening.
           </div>

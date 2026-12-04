@@ -60,7 +60,7 @@ export default function ValueBreakdown() {
         <Button variant="primary" icon="verified" onClick={() => nav.go("cand.profile", "verification")}>Strengthen my index</Button>
       </>}>
 
-      <Card pad={24} style={{ background: "linear-gradient(140deg, color-mix(in oklab, #4263EB 16%, var(--surface)) 0%, var(--surface) 55%)" }}>
+      <Card pad={24} style={{ background: "var(--surface)" }}>
         <div className="rc-row rc-wrap" style={{ gap: 30, alignItems: "center" }}>
           <Gauge value={c.recruitIndex} label="Recruit Index out of 1,000" size={236}
             sub={idxRow ? <Badge tone="teal" icon="trendUp">Ahead of {idxRow.pct}% of peers</Badge> : undefined} />

@@ -8,6 +8,7 @@ import { EMPLOYER_BY_ID } from "../data";
 import type { Application, Offer, Stage, Vacancy } from "../data/types";
 import { alignmentTone, matchScore, type Match } from "../match";
 import { eur, plural } from "../format";
+import { cover, employerPhoto } from "../media";
 
 /* Shared pieces for the candidate's jobs and offers screens and the vacancy
    and offer drawers: portal-safe dialogs, demo dates, the job card with its
@@ -174,10 +175,11 @@ export function JobCard({ v, m, onRemove, footnote }: { v: Vacancy; m: Match; on
   else applyArea = <Button size="sm" variant="primary" icon="send" onClick={() => setApplyOpen(true)}>Apply</Button>;
 
   return (
-    <Card pad={0}>
-      <div style={{ padding: "18px 20px 16px" }}>
-        <div className="rc-row" style={{ alignItems: "flex-start", gap: 14 }}>
-          <Avatar initials={emp?.initials || "?"} tint={emp?.tint} size={42} square />
+    <Card pad={0} style={{ overflow: "hidden" }}>
+      <div aria-hidden="true" onClick={() => openDrawer("vacancy", v.id)} style={{ height: 128, cursor: "pointer", background: cover(employerPhoto(v.employerId), 1000, "linear-gradient(180deg, rgba(7,10,20,0) 45%, rgba(7,10,20,.45) 100%)") }} />
+      <div style={{ padding: "0 20px 16px" }}>
+        <div className="rc-row" style={{ alignItems: "flex-start", gap: 14, paddingTop: 14 }}>
+          <Avatar initials={emp?.initials || "?"} tint={emp?.tint} size={52} square style={{ marginTop: -40, position: "relative", boxShadow: "0 0 0 4px var(--surface-strong)" }} />
           <div className="rc-grow">
             <button className="rc-focus" onClick={() => openDrawer("vacancy", v.id)}
               style={{ background: "none", border: 0, padding: 0, cursor: "pointer", color: "var(--ink)", fontSize: 15.5, fontWeight: 600, letterSpacing: "-.3px", textAlign: "left", lineHeight: 1.3 }}>

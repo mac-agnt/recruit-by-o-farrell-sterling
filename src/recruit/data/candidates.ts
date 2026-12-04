@@ -28,7 +28,7 @@ export function splitIndex(index: number): IndexBreakdown {
   return { experience, skills, leadership, qualifications, evidence: index - experience - skills - leadership - qualifications };
 }
 
-const TINTS = ["#9fb4ff", "#7fe0d2", "#e6c78a", "#c8b4f0", "#a8e0c0", "#f0b8c8", "#9fd6f0", "#f2c59a", "#b8d48a", "#d8c0a8"];
+const TINTS = ["#9fb4ff", "#7fe0d2", "#e6c78a", "#8fd3ff", "#a8e0c0", "#f0b8c8", "#9fd6f0", "#f2c59a", "#b8d48a", "#d8c0a8"];
 
 type Lite = {
   id: string; name: string; title: string; orgPublic: string; org: string; sector: string; location: string; region: string;

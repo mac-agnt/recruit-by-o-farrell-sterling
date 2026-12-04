@@ -76,7 +76,7 @@ function PathsView() {
           action={<DemoTag>Demo analysis</DemoTag>} pad="20px 20px 16px">
           <CareerMap c={c} paths={paths} selected={sel.id} onSelect={setSelId} />
           <div className="rc-row rc-wrap" style={{ gap: 16, marginTop: 14, paddingTop: 12, borderTop: "1px solid var(--border)", fontSize: 11.5, color: "var(--dim)" }}>
-            <span className="rc-row" style={{ gap: 7 }}><span style={{ width: 22, height: 3, borderRadius: 2, background: "linear-gradient(90deg, #4263EB, var(--teal, #16B8A6))" }} />Selected route</span>
+            <span className="rc-row" style={{ gap: 7 }}><span style={{ width: 22, height: 3, borderRadius: 2, background: "linear-gradient(90deg, var(--accent), var(--teal))" }} />Selected route</span>
             <span className="rc-row" style={{ gap: 7 }}><span style={{ width: 22, height: 2, borderRadius: 2, background: "var(--border-strong)" }} />Other routes</span>
             <span className="rc-row" style={{ gap: 7 }}><Icon name="check" size={12} style={{ color: "var(--teal, var(--ok))" }} />Skill used by the selected role</span>
             <span className="rc-grow" />
@@ -88,7 +88,7 @@ function PathsView() {
       <Grid cols="rc-g-3-2">
         <Card title="Career Pathfinder (demo explanation)" sub={sel.title + ", " + sel.industry.toLowerCase()}
           action={<Badge tone={alignmentTone(sel.alignment)} style={{ height: 26, fontSize: 12, fontWeight: 600 }}>{sel.alignment}% transferable-skills alignment</Badge>}
-          style={{ background: "linear-gradient(150deg, color-mix(in oklab, #4263EB 13%, var(--surface)) 0%, var(--surface) 60%)" }}>
+          style={{ background: "var(--surface)" }}>
           <div key={sel.id} className="rc-fade rc-row" style={{ alignItems: "flex-start", gap: 12 }}>
             <span style={{ width: 30, height: 30, flex: "none", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", background: "var(--accent-soft)", color: "var(--accent)", border: "1px solid var(--accent-line)" }}>
               <Icon name="sparkle" size={14} />
@@ -132,7 +132,7 @@ function PathsView() {
           <div style={{ fontSize: 12.5, color: "var(--dim)", marginTop: 4 }}>{delta(sel.salary[0] - c.salaryCurrent)} to {delta(sel.salary[1] - c.salaryCurrent)} against your {eur(c.salaryCurrent)} today</div>
           <RangeBar min={lo} max={hi} band={c.marketRange} scenario={sel.salary} marker={c.salaryCurrent} markerLabel="You" format={eurK} />
           <div className="rc-row rc-wrap" style={{ gap: 14, fontSize: 11.5, color: "var(--dim)", marginTop: 2 }}>
-            <span className="rc-row" style={{ gap: 6 }}><span style={{ width: 16, height: 8, borderRadius: 999, background: "linear-gradient(90deg, #4263EB, var(--teal, #16B8A6))" }} />Your market range today</span>
+            <span className="rc-row" style={{ gap: 6 }}><span style={{ width: 16, height: 8, borderRadius: 999, background: "linear-gradient(90deg, var(--accent), var(--teal))" }} />Your market range today</span>
             <span className="rc-row" style={{ gap: 6 }}><span style={{ width: 16, height: 8, borderRadius: 999, border: "1.5px dashed var(--warn)" }} />This path</span>
           </div>
           <div style={{ marginTop: 16 }}>
@@ -387,7 +387,7 @@ function CareerMap({ c, paths, selected, onSelect }: { c: Candidate; paths: Care
     position: "absolute", left: 0, top: 0, transform: "translate(" + b.x + "px, " + b.y + "px)", width: b.w, height: b.h, boxSizing: "border-box",
     borderRadius: 14, padding: "9px 11px", overflow: "hidden", textAlign: "left", color: "var(--ink)", font: "inherit",
     border: border || "1px solid " + (strong ? "var(--accent)" : on ? "var(--accent-line)" : "var(--border)"),
-    background: strong ? "color-mix(in oklab, #4263EB 22%, var(--surface-2))" : on ? "color-mix(in oklab, #4263EB 9%, var(--surface-2))" : "var(--surface-2)",
+    background: strong ? "color-mix(in oklab, var(--accent) 22%, var(--surface-2))" : on ? "color-mix(in oklab, var(--accent) 9%, var(--surface-2))" : "var(--surface-2)",
     boxShadow: strong ? "0 0 0 3px var(--accent-faint), 0 12px 30px rgba(0,0,0,.28)" : "none",
     opacity: on ? 1 : 0.46,
     transition: reduce ? undefined : "opacity .3s var(--ease), border-color .3s var(--ease), background .3s var(--ease), box-shadow .3s var(--ease), transform .45s cubic-bezier(.16,1,.3,1)",
@@ -403,15 +403,15 @@ function CareerMap({ c, paths, selected, onSelect }: { c: Candidate; paths: Care
         <svg width={W} height={L.H} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", pointerEvents: "none" }} aria-hidden="true">
           <defs>
             <linearGradient id={gid} gradientUnits="userSpaceOnUse" x1={0} y1={0} x2={W} y2={0}>
-              <stop offset="0%" style={{ stopColor: "#4263EB" }} />
-              <stop offset="100%" style={{ stopColor: "var(--teal, #16B8A6)" }} />
+              <stop offset="0%" style={{ stopColor: "var(--accent)" }} />
+              <stop offset="100%" style={{ stopColor: "var(--teal)" }} />
             </linearGradient>
           </defs>
           {cold.map(e => <path key={e.id} d={pathD(e)} fill="none" stroke="var(--border-strong)" strokeWidth={1.1} opacity={0.55} />)}
           {hot.map(e => (
             <g key={chainKey + e.id}>
-              <path d={pathD(e)} fill="none" stroke={e.ok ? "var(--teal, #16B8A6)" : "url(#" + gid + ")"} strokeWidth={7} strokeLinecap="round" opacity={0.13} />
-              <path d={pathD(e)} pathLength={1} fill="none" stroke={e.ok ? "var(--teal, #16B8A6)" : "url(#" + gid + ")"} strokeWidth={2} strokeLinecap="round"
+              <path d={pathD(e)} fill="none" stroke={e.ok ? "var(--teal)" : "url(#" + gid + ")"} strokeWidth={7} strokeLinecap="round" opacity={0.13} />
+              <path d={pathD(e)} pathLength={1} fill="none" stroke={e.ok ? "var(--teal)" : "url(#" + gid + ")"} strokeWidth={2} strokeLinecap="round"
                 style={reduce ? undefined : { strokeDasharray: 1, animation: "rcDrawN .75s cubic-bezier(.4,0,.2,1) both" }} />
             </g>
           ))}
@@ -419,8 +419,8 @@ function CareerMap({ c, paths, selected, onSelect }: { c: Candidate; paths: Care
             const a = boxOf(e.from), b = boxOf(e.to);
             return (
               <g key={"d" + e.id}>
-                <circle cx={a.x + a.w} cy={yOut[e.id]} r={2.6} fill="#4263EB" />
-                <circle cx={b.x} cy={yIn[e.id]} r={2.6} fill="var(--teal, #16B8A6)" />
+                <circle cx={a.x + a.w} cy={yOut[e.id]} r={2.6} fill="var(--accent)" />
+                <circle cx={b.x} cy={yIn[e.id]} r={2.6} fill="var(--teal)" />
               </g>
             );
           })}
@@ -495,7 +495,7 @@ function CareerMap({ c, paths, selected, onSelect }: { c: Candidate; paths: Care
         {/* Development gaps for the role in focus */}
         {gapItems.map((g, i) => (
           <div key={gapPath.id + g.label} style={node(gapBox[i], gapsOn, false, "1px " + (gapPath.gaps.length ? "dashed " : "solid ")
-            + (gapsOn ? (gapPath.gaps.length ? "color-mix(in oklab, var(--warn) 55%, transparent)" : "color-mix(in oklab, var(--teal, #16B8A6) 55%, transparent)") : "var(--border)"))}>
+            + (gapsOn ? (gapPath.gaps.length ? "color-mix(in oklab, var(--warn) 55%, transparent)" : "color-mix(in oklab, var(--teal) 55%, transparent)") : "var(--border)"))}>
             <div className={reduce ? undefined : "rc-fade"}>
             <div className="rc-row" style={{ gap: 6, alignItems: "flex-start" }}>
               <span style={{ flex: "none", display: "inline-flex", marginTop: 1, color: gapPath.gaps.length ? "var(--warn)" : "var(--teal, var(--ok))" }}><Icon name={gapPath.gaps.length ? "target" : "check"} size={12} /></span>

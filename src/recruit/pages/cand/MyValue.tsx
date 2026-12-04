@@ -16,7 +16,7 @@ import { combineScenarios, homeRegion, regionalBasis, regionalRange, scenarioAxi
    what they are worth today, why, how it has moved, and what could change
    it. Every salary is an illustrative estimate from demo benchmarks. */
 
-const GRAD = "linear-gradient(90deg, #4263EB, var(--teal, #16B8A6))";
+const GRAD = "linear-gradient(90deg, var(--accent), var(--teal))";
 const lc = (t: string) => t.toLowerCase();
 
 export default function MyValue() {
@@ -70,7 +70,7 @@ export default function MyValue() {
 
       {/* Today: salary against the estimated range, and why */}
       <Grid cols="rc-g-3-2">
-        <Card pad={24} style={{ background: "linear-gradient(140deg, color-mix(in oklab, #4263EB 16%, var(--surface)) 0%, var(--surface) 55%)" }}>
+        <Card pad={24} style={{ background: "var(--surface)" }}>
           <div className="rc-row rc-wrap" style={{ gap: 28, alignItems: "flex-end" }}>
             <div>
               <Label>Current salary</Label>
@@ -101,8 +101,8 @@ export default function MyValue() {
         <Card title="Why this range" sub="The evidence behind the estimate">
           <div className="rc-col" style={{ gap: 13 }}>
             <Driver icon="clock" tone="var(--accent)" text={<>{c.years} years' experience across {CANDIDATE_BY_ID[c.id].experience.length} roles. Current role: {c.title}.</>} />
-            <Driver icon="users" tone="var(--teal, #16B8A6)" text={<>Leads {num(c.teamSize)} people{peerPct(peers?.rows, "Team size led") !== null ? ", more than " + peerPct(peers?.rows, "Team size led") + "% of comparable professionals" : ""}.</>} />
-            <Driver icon="verified" tone="#c8b4f0" text={<>{c.verifiedCredentials} verified credentials, and {verifiedSkills} of {c.skills.length} skills verified. Verified evidence carries the most weight.</>} />
+            <Driver icon="users" tone="var(--teal)" text={<>Leads {num(c.teamSize)} people{peerPct(peers?.rows, "Team size led") !== null ? ", more than " + peerPct(peers?.rows, "Team size led") + "% of comparable professionals" : ""}.</>} />
+            <Driver icon="verified" tone="#7fe0d2" text={<>{c.verifiedCredentials} verified credentials, and {verifiedSkills} of {c.skills.length} skills verified. Verified evidence carries the most weight.</>} />
             {home && <Driver icon="pin" tone="#f0a33e" text={<>{home.region} pays {Math.abs(Math.round((home.index - 1) * 100))}% {home.index >= 1 ? "above" : "below"} the national hospitality benchmark.</>} />}
             {peers && <Driver icon="chart" tone="#7fd0f0" text={<>Compared with {num(peers.size)} {lowerFirstWord(peers.cohort)}.</>} />}
           </div>
@@ -171,7 +171,7 @@ export default function MyValue() {
           <LineChart height={240} labels={history.map(h => h.year)} yFormat={v => eurK(v)}
             series={[
               { name: "Your salary", values: history.map(h => h.salary), color: "var(--accent)", area: true },
-              { name: "Market benchmark", values: history.map(h => h.market), color: "var(--teal, #16B8A6)", dashed: true },
+              { name: "Market benchmark", values: history.map(h => h.market), color: "var(--teal)", dashed: true },
             ]} />
           {first && last && (
             <div className="rc-grid rc-g3" style={{ gap: 10, marginTop: 14 }}>
@@ -235,7 +235,7 @@ export default function MyValue() {
           {paths.map((p, i) => (
             <div key={p.id} className="rc-rowhover" onClick={() => nav.go("cand.explorer", "paths")}
               style={{ display: "flex", gap: 12, alignItems: "center", padding: "11px 8px", margin: "0 -8px", borderRadius: 10, borderTop: i ? "1px solid var(--border)" : 0 }}>
-              <span style={{ width: 30, height: 30, borderRadius: 10, background: "var(--surface-2)", color: p.adjacent ? "#c8b4f0" : "var(--accent)", display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}>
+              <span style={{ width: 30, height: 30, borderRadius: 10, background: "var(--surface-2)", color: p.adjacent ? "#7fe0d2" : "var(--accent)", display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}>
                 <Icon name={p.adjacent ? "explorer" : "trendUp"} size={14} />
               </span>
               <div className="rc-grow" style={{ minWidth: 0 }}>
@@ -346,7 +346,7 @@ function GeoRows({ c }: { c: Candidate }) {
             </div>
             <div style={{ position: "relative", height: 8, borderRadius: 999, background: "var(--track)", marginTop: 7 }}>
               <div style={{ position: "absolute", top: 0, bottom: 0, left: pos(r[0]) + "%", width: pos(r[1]) - pos(r[0]) + "%", borderRadius: 999,
-                background: mine ? GRAD : "color-mix(in oklab, #4263EB 50%, var(--track))", transformOrigin: "left", animation: "rcGrow .9s cubic-bezier(.16,1,.3,1) both" }} />
+                background: mine ? GRAD : "color-mix(in oklab, var(--accent) 50%, var(--track))", transformOrigin: "left", animation: "rcGrow .9s cubic-bezier(.16,1,.3,1) both" }} />
               <span title={"Your salary: " + eurK(c.salaryCurrent)} style={{ position: "absolute", left: pos(c.salaryCurrent) + "%", top: -4, bottom: -4, width: 2, borderRadius: 2, background: "var(--ink)" }} />
             </div>
           </div>

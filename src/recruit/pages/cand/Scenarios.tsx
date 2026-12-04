@@ -165,7 +165,7 @@ export default function Scenarios() {
           <LineChart height={250} labels={["Now", String(NOW_YEAR + 1), String(NOW_YEAR + 2), String(NOW_YEAR + 3)]} yFormat={v => eurK(v)} yMin={yMin} yMax={yMax}
             series={[
               { name: "Current path", values: current, color: "var(--accent)", area: true },
-              { name: "Market midpoint", values: market, color: "var(--teal, #16B8A6)", dashed: true },
+              { name: "Market midpoint", values: market, color: "var(--teal)", dashed: true },
               ...(active ? [{ name: "With your changes", values: scenario, color: "#f0a33e", dashed: true }] : []),
             ]} />
           <div style={{ fontSize: 11.5, color: "var(--faint)", marginTop: 10, lineHeight: 1.5 }}>

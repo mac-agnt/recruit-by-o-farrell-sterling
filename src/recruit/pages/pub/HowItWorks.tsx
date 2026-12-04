@@ -93,7 +93,7 @@ export default function HowItWorks() {
   const open = (j: Journey, i: number) => { setAt(a => ({ ...a, [j]: i })); setView(j); };
 
   return (
-    <Page wide eyebrow="HOW IT WORKS" title="Two journeys. One marketplace."
+    <Page wide image="meeting" eyebrow="HOW IT WORKS" title="Two journeys. One marketplace."
       sub="Professionals turn experience into evidence and see their value. Employers find verified people and hire with consent at every step."
       actions={<Segmented value={view} onChange={setView}
         options={[{ id: "pro", label: "Professionals" }, { id: "emp", label: "Employers" }, { id: "both", label: "Both journeys" }]} />}>
@@ -116,7 +116,7 @@ function JourneyTour({ journey, index, onIndex, onOther, reduce }: { journey: Jo
   const st = j.steps[index] || j.steps[0];
   const last = index >= j.steps.length - 1;
   return (
-    <Card pad={0} style={{ overflow: "hidden", background: "linear-gradient(160deg, color-mix(in oklab, #4263EB 12%, var(--surface)) 0%, var(--surface) 46%, color-mix(in oklab, #16B8A6 7%, var(--surface)) 100%)" }}>
+    <Card pad={0} style={{ overflow: "hidden", background: "var(--surface)" }}>
       <div style={{ padding: "18px 20px 4px" }}>
         <div className="rc-row rc-wrap" style={{ gap: 10 }}>
           <span style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)" }}>{j.title}</span>

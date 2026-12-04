@@ -144,7 +144,7 @@ function Recommendations({ a, nav, limit }: { a: RecruitAgent; nav: NavApi; limi
 function WideAgent({ a, nav }: { a: RecruitAgent; nav: NavApi }) {
   return (
     <Card className="hq-wide" pad={22} tone={a.state === "attention" ? "bad" : undefined}
-      style={a.id === "briefing" ? { background: "linear-gradient(140deg, color-mix(in oklab, #4263EB 12%, var(--surface)) 0%, var(--surface) 55%)" } : undefined}>
+      style={a.id === "briefing" ? { background: "var(--surface)" } : undefined}>
       <div className="rc-row" style={{ alignItems: "flex-start", gap: 12 }}>
         <div className="rc-grow"><Header a={a} size={52} /></div>
         <Button size="sm" variant="primary" iconRight="arrowRight" onClick={() => nav.go("Agents", "detail:" + a.id)}>Open agent</Button>

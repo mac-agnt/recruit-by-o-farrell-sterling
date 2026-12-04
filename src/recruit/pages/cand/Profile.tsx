@@ -254,13 +254,13 @@ function HeadlineCard({ c, items, vis, save }: { c: Candidate; items: VItem[]; v
   const [loc, setLoc] = useState(c.location);
   const n = (st: ItemState) => items.filter(i => i.state === st).length;
   const parts = [
-    { label: "Verified", value: n("verified"), color: "var(--teal, #16B8A6)" },
+    { label: "Verified", value: n("verified"), color: "var(--teal)" },
     { label: "Evidence added", value: n("evidence"), color: "var(--accent)" },
     { label: "Pending", value: n("pending"), color: "var(--warn)" },
     { label: "Self-reported", value: n("self"), color: "var(--neutral)" },
   ];
   return (
-    <Card pad={24} tone={editing ? "accent" : undefined} style={{ background: "linear-gradient(140deg, color-mix(in oklab, #4263EB 16%, var(--surface)) 0%, var(--surface) 55%)" }}>
+    <Card pad={24} tone={editing ? "accent" : undefined} style={{ background: "var(--surface)" }}>
       <div className="rc-row rc-wrap" style={{ gap: 24, alignItems: "flex-start" }}>
         <Avatar initials={c.initials} tint={c.tint} size={72} />
         <div className="rc-grow" style={{ minWidth: 260 }}>

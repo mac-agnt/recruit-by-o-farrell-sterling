@@ -83,7 +83,7 @@ export default function Placements() {
         <Button variant="primary" icon="costs" onClick={() => nav.go("emp.costs", "calculator")}>Cost calculator</Button>
       </>}>
 
-      <Card pad={24} style={{ background: "linear-gradient(135deg, color-mix(in oklab, #16B8A6 13%, var(--surface)) 0%, var(--surface) 58%)" }}>
+      <Card pad={24} style={{ background: "var(--surface)" }}>
         <div className="rc-row rc-wrap" style={{ gap: 28, alignItems: "stretch" }}>
           <div style={{ flex: "1 1 260px", minWidth: 240 }}>
             <div className="rc-row" style={{ gap: 8 }}><Label>Saved this year</Label><DemoTag /></div>

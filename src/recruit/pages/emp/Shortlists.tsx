@@ -139,7 +139,7 @@ export default function Shortlists() {
       <div ref={wrapRef}>
         <Card pad={0} style={{ overflow: "hidden" }}>
           <div style={{ display: "grid", gridTemplateColumns: strip.cols, gridTemplateAreas: strip.areas }}>
-            <div style={{ gridArea: "a", padding: "18px 20px", background: "linear-gradient(140deg, color-mix(in oklab, #4263EB 14%, var(--surface)) 0%, var(--surface) 70%)" }}>
+            <div style={{ gridArea: "a", padding: "18px 20px", background: "var(--surface)" }}>
               <Label>Active role</Label>
               <div style={{ fontSize: 21, fontWeight: 600, letterSpacing: "-.6px", marginTop: 7, color: "var(--ink)" }}>{vac.title}</div>
               <div style={{ fontSize: 12.5, color: "var(--dim)", marginTop: 4 }}>{vac.location} · {eurK(vac.salary[0])} to {eurK(vac.salary[1])} · {vac.seniority}</div>

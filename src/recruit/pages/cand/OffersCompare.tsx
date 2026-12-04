@@ -139,7 +139,7 @@ function CompareView() {
       <Grid cols="rc-g-3-2">
         <Card title="Best fit for your priorities" sub={live.length > 1 ? "Ranked live by the weights you set" : "Ranking needs two open offers"}
           action={<DemoTag>Your weighting</DemoTag>}
-          style={{ background: "linear-gradient(150deg, color-mix(in oklab, #4263EB 13%, var(--surface)) 0%, var(--surface) 62%)" }}>
+          style={{ background: "var(--surface)" }}>
           {live.length > 1 ? (
             <>
               <div style={{ fontSize: 22, fontWeight: 600, letterSpacing: "-.7px", lineHeight: 1.25 }}>
@@ -344,7 +344,7 @@ function CompareRow({ grid, live, label, hint, cells, win, winLabel }: RowProps)
         const on = win === i;
         return (
           <div key={i} style={{ padding: "13px 16px", borderLeft: "1px solid var(--border)", minWidth: 0, opacity: live[i] ? 1 : 0.6,
-            background: on ? "color-mix(in oklab, var(--teal, #16B8A6) 9%, transparent)" : "transparent", transition: "background .3s var(--ease)" }}>
+            background: on ? "color-mix(in oklab, var(--teal) 9%, transparent)" : "transparent", transition: "background .3s var(--ease)" }}>
             <div className="rc-row rc-wrap" style={{ gap: 8, alignItems: "flex-start" }}>
               <div className="rc-grow" style={{ fontSize: 13, color: "var(--ink)", lineHeight: 1.45, minWidth: 0 }}>{cell}</div>
               {on && winLabel && <Badge tone="teal" icon="check">{winLabel}</Badge>}

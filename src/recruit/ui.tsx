@@ -1,6 +1,8 @@
-import { Fragment, useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "./icons";
+import { PORTRAIT, cover, type PhotoKey } from "./media";
+import { CountUp, Menu, useExitGhost } from "./motion";
 
 /* The Recruit UI kit. Every piece is built from the Pulse tokens (surfaces,
    borders, radii, accent fill, mono labels) so new screens read as the same
@@ -20,13 +22,20 @@ export const toneColor = (t: Tone) => TONE[t].fg;
 
 /* ── layout ─────────────────────────────────────────────────────────────── */
 
-export function Page({ eyebrow, title, sub, actions, children, wide }: { eyebrow?: string; title: ReactNode; sub?: ReactNode; actions?: ReactNode; children: ReactNode; wide?: boolean }) {
+function Crumbs({ path }: { path: string }) {
+  const parts = path.split("·").map(p => p.trim()).map(p => p !== p.toUpperCase() ? p : (p.charAt(0) + p.slice(1).toLowerCase()).replace(/\bhq\b/i, "HQ"));
+  return <div><span className="rc-crumbs">{parts.map((p, i) => <Fragment key={i}>{i > 0 && <i>/</i>}{i === parts.length - 1 ? <b>{p}</b> : <span>{p}</span>}</Fragment>)}</span></div>;
+}
+
+export function Page({ eyebrow, title, sub, actions, children, wide, image }: { eyebrow?: string; title: ReactNode; sub?: ReactNode; actions?: ReactNode; children: ReactNode; wide?: boolean; image?: PhotoKey }) {
   return (
     <div className={"rc-page" + (wide ? " wide" : "")}>
-      <div style={{ display: "flex", alignItems: "flex-end", gap: 20, flexWrap: "wrap", padding: "18px 4px 22px" }}>
+      <div className={image ? "rc-banner" : undefined}
+        style={{ display: "flex", alignItems: "flex-end", gap: 20, flexWrap: "wrap", padding: image ? "30px 30px 28px" : "18px 4px 22px",
+          ...(image ? { minHeight: 232, marginBottom: 16, borderRadius: "var(--card-r, 18px)", background: cover(image, 1600, "linear-gradient(90deg, rgba(7,10,20,.9) 0%, rgba(7,10,20,.66) 48%, rgba(7,10,20,.22) 100%)") } : null) }}>
         <div style={{ flex: "1 1 420px", minWidth: 0 }}>
-          {eyebrow && <Label style={{ letterSpacing: ".16em" }}>{eyebrow}</Label>}
-          <h1 style={{ margin: eyebrow ? "8px 0 0" : 0, fontSize: "clamp(30px, 3.2vw, 40px)", fontWeight: 500, letterSpacing: "-1.4px", lineHeight: 1.08, color: "var(--ink)", textWrap: "balance" as CSSProperties["textWrap"] }}>{title}</h1>
+          {eyebrow && <Crumbs path={eyebrow} />}
+          <h1 style={{ margin: eyebrow ? "14px 0 0" : 0, fontSize: "clamp(24px, 2.4vw, 30px)", fontWeight: 600, letterSpacing: "-.8px", lineHeight: 1.08, color: "var(--ink)", textWrap: "balance" as CSSProperties["textWrap"] }}>{title}</h1>
           {sub && <div style={{ marginTop: 10, fontSize: 14, lineHeight: 1.6, color: "var(--dim)", maxWidth: "68ch", textWrap: "pretty" as CSSProperties["textWrap"] }}>{sub}</div>}
         </div>
         {actions && <div className="rc-row rc-wrap" style={{ flex: "none", gap: 8 }}>{actions}</div>}
@@ -135,6 +144,10 @@ export function Chip({ children, active, onClick, onRemove, tone, style }: { chi
 }
 
 export function Avatar({ initials, tint = "#9fb4ff", size = 36, square, style }: { initials: string; tint?: string; size?: number; square?: boolean; style?: CSSProperties }) {
+  const face = square ? undefined : PORTRAIT[initials];
+  if (face) {
+    return <span role="img" aria-label={initials} style={{ width: size, height: size, flex: "none", borderRadius: 999, display: "inline-block", background: "url(\"" + face + "\") center / cover no-repeat, " + tint, boxShadow: "0 0 0 1px var(--border-strong)", ...style }} />;
+  }
   return (
     <span style={{ width: size, height: size, flex: "none", borderRadius: square ? Math.round(size * 0.3) : 999, background: tint, color: "#0d1220",
       display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: Math.max(9.5, size * 0.32), fontWeight: 650, letterSpacing: ".02em", ...style }}>
@@ -152,7 +165,7 @@ export function Stat({ label, value, sub, delta, deltaTone = "ok", icon, tone, b
         {icon && <span style={{ width: 26, height: 26, borderRadius: 9, display: "flex", alignItems: "center", justifyContent: "center", background: tone ? TONE[tone].bg : "var(--surface-2)", color: tone ? TONE[tone].fg : "var(--dim)" }}><Icon name={icon} size={14} /></span>}
         <div className="rc-grow rc-ellipsis" style={{ fontSize: 12, color: "var(--dim)" }}>{label}</div>
       </div>
-      <div style={{ fontSize: big ? 30 : 24, fontWeight: 600, letterSpacing: big ? "-1.2px" : "-.8px", marginTop: 10, lineHeight: 1, color: "var(--ink)", fontVariantNumeric: "tabular-nums" }}>{value}</div>
+      <div style={{ fontSize: big ? 30 : 24, fontWeight: 600, letterSpacing: big ? "-1.2px" : "-.8px", marginTop: 10, lineHeight: 1, color: "var(--ink)", fontVariantNumeric: "tabular-nums" }}>{typeof value === "string" || typeof value === "number" ? <CountUp value={value} /> : value}</div>
       {(delta || sub) && (
         <div className="rc-row" style={{ marginTop: 8, gap: 8, fontSize: 11.5 }}>
           {delta && <span style={{ color: TONE[deltaTone].fg, fontWeight: 500 }}>{delta}</span>}
@@ -187,7 +200,7 @@ export function Progress({ value, max = 100, tone = "accent", height = 6, style 
 
 export function Empty({ icon = "info", title, body, action }: { icon?: string; title: ReactNode; body?: ReactNode; action?: ReactNode }) {
   return (
-    <div style={{ padding: "36px 20px", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
+    <div className="rc-empty" style={{ padding: "36px 20px", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
       <span style={{ width: 40, height: 40, borderRadius: 13, background: "var(--surface-2)", border: "1px solid var(--border)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--dim)" }}><Icon name={icon} size={17} /></span>
       <div style={{ fontSize: 14, fontWeight: 500, marginTop: 4 }}>{title}</div>
       {body && <div style={{ fontSize: 12.5, color: "var(--dim)", maxWidth: 380, lineHeight: 1.55 }}>{body}</div>}
@@ -289,11 +302,21 @@ export function TextInput(props: React.InputHTMLAttributes<HTMLInputElement>) {
 export function TextArea(props: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
   return <textarea rows={3} {...props} className={"rc-input " + (props.className || "")} />;
 }
-export function Select({ value, onChange, options, style }: { value: string; onChange: (v: string) => void; options: (string | { value: string; label: string })[]; style?: CSSProperties }) {
+export function Select({ value, onChange, options, style, className, label }: { value: string; onChange: (v: string) => void; options: (string | { value: string; label: string })[]; style?: CSSProperties; className?: string; label?: string }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLButtonElement>(null);
+  const list = options.map(o => (typeof o === "string" ? { value: o, label: o } : o));
+  const current = list.find(o => o.value === value) || list[0];
   return (
-    <select className="rc-input" value={value} onChange={e => onChange(e.target.value)} style={style}>
-      {options.map(o => typeof o === "string" ? <option key={o} value={o}>{o}</option> : <option key={o.value} value={o.value}>{o.label}</option>)}
-    </select>
+    <>
+      <button ref={ref} type="button" aria-haspopup="listbox" aria-expanded={open} aria-label={label ? label + ": " + (current?.label || "") : undefined}
+        className={"rc-input rc-select " + (className || "")} style={style} onClick={e => { e.stopPropagation(); setOpen(v => !v); }}
+        onKeyDown={e => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); setOpen(true); } }}>
+        <span key={current?.value} className="rc-grow rc-ellipsis rc-select-value">{current?.label}</span>
+        <span className="rc-select-caret" />
+      </button>
+      {open && <Menu anchor={ref} label={label} onClose={() => setOpen(false)} items={list.map(o => ({ id: o.value, label: o.label, selected: o.value === value, onSelect: () => onChange(o.value) }))} />}
+    </>
   );
 }
 
@@ -348,19 +371,38 @@ export function Checkbox({ on, onChange, label }: { on: boolean; onChange: (v: b
 
 export interface Col<R> { key: string; label: ReactNode; width?: string; align?: "left" | "right" | "center"; render: (r: R, i: number) => ReactNode; hideSm?: boolean }
 
-export function Table<R>({ cols, rows, onRow, empty, dense, caption }: { cols: Col<R>[]; rows: R[]; onRow?: (r: R) => void; empty?: ReactNode; dense?: boolean; caption?: ReactNode }) {
-  const template = cols.map(c => c.width || "1fr").join(" ");
-  const pad = dense ? "10px 16px" : "13px 18px";
+export interface Selection { ids: string[]; onChange: (ids: string[]) => void }
+
+function Tick({ on, onClick, label, i }: { on: boolean | "some"; onClick: () => void; label: string; i: number }) {
+  return (
+    <button type="button" role="checkbox" aria-checked={on === "some" ? "mixed" : on} aria-label={label} className="rc-tick rc-focus" data-on={on ? "" : undefined}
+      style={{ transitionDelay: Math.min(i, 24) * 22 + "ms" }} onClick={e => { e.stopPropagation(); onClick(); }}>
+      {on === "some" ? <i /> : <Icon name="check" size={10} stroke={3.4} />}
+    </button>
+  );
+}
+
+export function Table<R>({ cols, rows, onRow, empty, dense, caption, select }: { cols: Col<R>[]; rows: R[]; onRow?: (r: R) => void; empty?: ReactNode; dense?: boolean; caption?: ReactNode; select?: Selection }) {
+  const idOf = (r: R, i: number) => String((r as { id?: string | number }).id ?? i);
+  const [bulk, setBulk] = useState(false);
+  const template = (select ? "44px " : "") + cols.map(c => c.width || "1fr").join(" ");
+  const ids = rows.map(idOf);
+  const picked = select ? ids.filter(id => select.ids.includes(id)).length : 0;
+  const all = () => { if (!select) return; setBulk(true); select.onChange(picked === ids.length ? select.ids.filter(id => !ids.includes(id)) : Array.from(new Set(select.ids.concat(ids)))); };
+  const one = (id: string) => { if (!select) return; setBulk(false); select.onChange(select.ids.includes(id) ? select.ids.filter(x => x !== id) : select.ids.concat(id)); };
+  const pad = dense ? "8px 14px" : "9px 14px";
   return (
     <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "var(--card-r, 18px)", overflow: "hidden", boxShadow: "var(--card-shadow)" }}>
       <div className="rc-table-scroll">
         <div style={{ minWidth: 640 }}>
-          <div style={{ display: "grid", gridTemplateColumns: template, background: "var(--surface-faint)", borderBottom: "1px solid var(--border)" }}>
-            {cols.map(c => <div key={c.key} className={c.hideSm ? "rc-hide-sm" : undefined} style={{ padding: dense ? "9px 16px" : "10px 18px", fontSize: 11.5, fontWeight: 500, color: "var(--faint)", textAlign: c.align || "left" }}>{c.label}</div>)}
+          <div className="rc-gridrow" style={{ display: "grid", gridTemplateColumns: template, background: "var(--surface-faint)", borderBottom: "1px solid var(--border)" }}>
+            {select && <div style={{ alignItems: "center" }}><Tick i={0} label="Select all" on={picked === 0 ? false : picked === ids.length ? true : "some"} onClick={all} /></div>}
+            {cols.map(c => <div key={c.key} className={c.hideSm ? "rc-hide-sm" : undefined} style={{ padding: "11px 14px", fontSize: 12, fontWeight: 500, color: "var(--body)", textAlign: c.align || "left" }}>{c.label}</div>)}
           </div>
           {rows.map((r, i) => (
-            <div key={i} className={onRow ? "rc-rowhover" : undefined} onClick={onRow ? () => onRow(r) : undefined}
-              style={{ display: "grid", gridTemplateColumns: template, borderTop: i ? "1px solid var(--border)" : 0, alignItems: "center" }}>
+            <div key={idOf(r, i)} data-row={idOf(r, i)} data-picked={select?.ids.includes(idOf(r, i)) ? "" : undefined} className={"rc-gridrow rc-in" + (onRow ? " rc-rowhover" : "")} onClick={onRow ? () => onRow(r) : undefined}
+              style={{ display: "grid", gridTemplateColumns: template, borderTop: i ? "1px solid var(--border)" : 0, minHeight: 44, ["--i" as string]: Math.min(i, 16) } as CSSProperties}>
+              {select && <div style={{ alignItems: "center" }}><Tick i={bulk ? i + 1 : 0} label="Select row" on={select.ids.includes(idOf(r, i))} onClick={() => one(idOf(r, i))} /></div>}
               {cols.map(c => <div key={c.key} className={c.hideSm ? "rc-hide-sm" : undefined} style={{ padding: pad, minWidth: 0, fontSize: 13, color: "var(--body)", textAlign: c.align || "left" }}>{c.render(r, i)}</div>)}
             </div>
           ))}
@@ -402,10 +444,11 @@ export function Drawer({ open, onClose, eyebrow, title, sub, children, footer, w
   open: boolean; onClose: () => void; eyebrow?: ReactNode; title: ReactNode; sub?: ReactNode; children: ReactNode; footer?: ReactNode; width?: number; badge?: ReactNode;
 }) {
   useEscape(open, onClose);
+  const ghost = useExitGhost(open);
   if (!open) return null;
   return (
     <Portal>
-    <div onClick={onClose} style={{ position: "fixed", inset: 0, zIndex: 80, background: "var(--scrim)", backdropFilter: "blur(6px)", display: "flex", justifyContent: "flex-end", animation: "rcFade .25s var(--ease) both" }}>
+    <div ref={ghost} className="rc-overlay rc-drawer" onClick={onClose} style={{ position: "fixed", inset: 0, zIndex: 80, background: "var(--scrim)", backdropFilter: "blur(6px)", display: "flex", justifyContent: "flex-end", animation: "rcFade .25s var(--ease) both" }}>
       <div onClick={e => e.stopPropagation()} role="dialog" aria-modal="true"
         style={{ width: "min(" + width + "px, 100%)", height: "100%", display: "flex", flexDirection: "column", background: "var(--overlay)", borderLeft: "1px solid var(--border)",
           backdropFilter: "blur(24px)", boxShadow: "-30px 0 80px rgba(0,0,0,.5)", animation: "rcDrawer .38s cubic-bezier(.16,1,.3,1) both" }}>
@@ -427,10 +470,11 @@ export function Drawer({ open, onClose, eyebrow, title, sub, children, footer, w
 
 export function Modal({ open, onClose, title, sub, children, footer, width = 640 }: { open: boolean; onClose: () => void; title: ReactNode; sub?: ReactNode; children: ReactNode; footer?: ReactNode; width?: number }) {
   useEscape(open, onClose);
+  const ghost = useExitGhost(open);
   if (!open) return null;
   return (
     <Portal>
-    <div onClick={onClose} style={{ position: "fixed", inset: 0, zIndex: 82, background: "var(--scrim)", backdropFilter: "blur(6px)", display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "7vh 16px 4vh", overflowY: "auto", animation: "rcFade .25s var(--ease) both" }}>
+    <div ref={ghost} className="rc-overlay rc-modal" onClick={onClose} style={{ position: "fixed", inset: 0, zIndex: 82, background: "var(--scrim)", backdropFilter: "blur(6px)", display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "7vh 16px 4vh", overflowY: "auto", animation: "rcFade .25s var(--ease) both" }}>
       <div onClick={e => e.stopPropagation()} role="dialog" aria-modal="true"
         style={{ width: "min(" + width + "px, 100%)", background: "var(--overlay)", border: "1px solid var(--border)", borderRadius: "var(--card-r, 18px)", boxShadow: "0 30px 80px rgba(0,0,0,.55)", backdropFilter: "blur(24px)", overflow: "hidden", animation: "riseIn .34s var(--ease) both" }}>
         <div style={{ display: "flex", alignItems: "flex-start", gap: 12, padding: "20px 24px", borderBottom: "1px solid var(--border)" }}>

@@ -248,7 +248,7 @@ export default function CreateVacancy() {
 
         <div className="rc-col" style={{ gap: 14 }}>
           <Card title="Live match preview" sub="Sample profiles ranked against this draft" action={<DemoTag>Simulated</DemoTag>}
-            style={{ background: "linear-gradient(160deg, color-mix(in oklab, #4263EB 12%, var(--surface)) 0%, var(--surface) 60%)" }}>
+            style={{ background: "var(--surface)" }}>
             {ready && previewMarket ? (
               <>
                 <div className="rc-row" style={{ alignItems: "baseline", gap: 10 }}>
@@ -322,7 +322,7 @@ function Analysis({ s, v, employerId, onAnother, onDiscover, onActive }: { s: Re
         <Button variant="primary" icon="search" onClick={onDiscover}>Discover with this role</Button>
       </>}>
 
-      <Card pad={22} tone="accent" style={{ background: "linear-gradient(130deg, color-mix(in oklab, #4263EB 16%, var(--surface)) 0%, var(--surface) 58%)" }}>
+      <Card pad={22} tone="accent" style={{ background: "var(--surface)" }}>
         <div className="rc-row rc-wrap" style={{ gap: 28, alignItems: "center" }}>
           <div style={{ flex: "1 1 320px" }}>
             <Label>Matching analysis</Label>
@@ -356,7 +356,7 @@ function Analysis({ s, v, employerId, onAnother, onDiscover, onActive }: { s: Re
           </Card>
           <Card title="What drives the ranking" sub="Sample profiles evidencing each required skill">
             <BarList format={x => String(x)} max={Math.max(1, ranked.length)}
-              items={coverage.map(c => ({ label: c.r, value: c.n, display: c.n + " (" + c.verified + " verified)", color: "var(--teal, #16B8A6)" }))} />
+              items={coverage.map(c => ({ label: c.r, value: c.n, display: c.n + " (" + c.verified + " verified)", color: "var(--teal)" }))} />
             <div style={{ fontSize: 11.5, color: "var(--faint)", marginTop: 12, lineHeight: 1.5 }}>Required skills carry most of the score, then experience, salary fit, location and preferred skills. Sensitive characteristics are never inputs.</div>
           </Card>
           <Card title="Role summary">

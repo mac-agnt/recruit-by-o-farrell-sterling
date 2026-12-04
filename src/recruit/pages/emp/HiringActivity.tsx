@@ -127,7 +127,7 @@ export default function HiringActivity() {
           </Card>
 
           <Card title="Who moved things" sub="Click a group to filter the timeline">
-            <BarList items={whoCounts.map(x => ({ label: <span onClick={() => setWho(who === x.w ? "all" : x.w)} style={{ cursor: "pointer", color: who === x.w ? "var(--accent)" : undefined }}>{WHO_LABEL[x.w]}</span>, value: x.n, color: who === x.w ? "var(--accent)" : x.w === "candidates" ? "var(--teal, #16B8A6)" : x.w === "team" ? "var(--accent)" : "var(--faint)" }))} />
+            <BarList items={whoCounts.map(x => ({ label: <span onClick={() => setWho(who === x.w ? "all" : x.w)} style={{ cursor: "pointer", color: who === x.w ? "var(--accent)" : undefined }}>{WHO_LABEL[x.w]}</span>, value: x.n, color: who === x.w ? "var(--accent)" : x.w === "candidates" ? "var(--teal)" : x.w === "team" ? "var(--accent)" : "var(--faint)" }))} />
             <div className="rc-row rc-wrap" style={{ gap: 6, marginTop: 14 }}>
               {whoCounts.map(x => <Chip key={x.w} active={who === x.w} onClick={() => setWho(who === x.w ? "all" : x.w)}>{WHO_LABEL[x.w]}</Chip>)}
             </div>

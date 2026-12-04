@@ -32,7 +32,7 @@ export default function HomeWidgets() {
       ? <>Harbourview's General Manager offer was accepted. The placement and success fee are recorded.</>
       : <>Harbourview has <b style={{ fontWeight: 600 }}>{gmOffers ? plural(gmOffers, "offer") : "no offers"}</b> in progress for its General Manager vacancy.</> },
     { icon: "verified", tone: "var(--warn)", text: <><b style={{ fontWeight: 600 }}>{num(MARKET.verificationBacklog)}</b> profiles wait on verification.</> },
-    { icon: "calendar", tone: "#c8b4f0", text: <><b style={{ fontWeight: 600 }}>{renewals} memberships</b> renew in the next 30 days.</> },
+    { icon: "calendar", tone: "#7fe0d2", text: <><b style={{ fontWeight: 600 }}>{renewals} memberships</b> renew in the next 30 days.</> },
   ];
 
   const health: { label: string; value: number; d: number }[] = [
@@ -103,7 +103,7 @@ export default function HomeWidgets() {
           <span style={{ fontSize: 24, fontWeight: 600, letterSpacing: "-.8px" }}>{num(MARKET.registeredProfessionals)}</span>
           <span style={{ fontSize: 12, color: "var(--dim)" }}>of {num(MARKET.talentTarget)} registered</span>
         </div>
-        <Bar label="Registered" value={Math.min(1, MARKET.registeredProfessionals / MARKET.talentTarget)} right={pct(MARKET.registeredProfessionals / MARKET.talentTarget)} color="var(--teal, #16B8A6)" />
+        <Bar label="Registered" value={Math.min(1, MARKET.registeredProfessionals / MARKET.talentTarget)} right={pct(MARKET.registeredProfessionals / MARKET.talentTarget)} color="var(--teal)" />
         <Bar label="Verified" value={verifiedShare} right={num(MARKET.verifiedProfiles) + ", " + pct(verifiedShare)} color="var(--accent-fill, var(--accent))" />
         <div style={{ fontSize: 10.5, color: "var(--faint)", marginTop: 10 }}>John's 100,000 target, in the illustrative scenario.</div>
       </div>

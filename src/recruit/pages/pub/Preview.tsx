@@ -147,7 +147,7 @@ export default function Preview() {
   );
 
   return (
-    <Page wide eyebrow="MARKETPLACE PREVIEW" title="Verified talent, revealed only with consent."
+    <Page wide image="team" eyebrow="MARKETPLACE PREVIEW" title="Verified talent, revealed only with consent."
       sub="A live sample of the professionals employers can discover. Names, contact details and current employers stay hidden until a professional accepts an introduction."
       actions={<Button variant="primary" icon="search" onClick={() => nav.go("emp.talent", "discover")}>Search as an employer</Button>}>
       {wide ? (
@@ -189,7 +189,7 @@ function AnonCard({ c, selected, onSelect }: { c: Candidate; selected: boolean; 
   return (
     <button onClick={onSelect} className="rc-card rc-click rc-focus" aria-pressed={selected}
       style={{ display: "flex", flexDirection: "column", width: "100%", minWidth: 0, textAlign: "left", padding: 16, borderRadius: "var(--card-r, 18px)", cursor: "pointer", color: "inherit",
-        background: selected ? "linear-gradient(160deg, color-mix(in oklab, #4263EB 15%, var(--surface)) 0%, var(--surface) 65%)" : "var(--surface)",
+        background: selected ? "var(--surface)" : "var(--surface)",
         border: "1px solid " + (selected ? "var(--accent-line)" : "var(--border)"), boxShadow: selected ? "0 0 0 1px var(--accent-line)" : "var(--card-shadow)" }}>
       <div className="rc-row" style={{ gap: 11, width: "100%" }}>
         <AnonAvatar size={36} />

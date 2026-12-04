@@ -1,5 +1,6 @@
-import { useMemo, useState } from "react";
-import { Avatar, Badge, Button, Card, Empty, Grid, Page, Progress, Segmented, Select, Stat, Table, TextInput, type Col } from "../../ui";
+import { useMemo, useState, type ReactNode } from "react";
+import Shortlisting from "../../Shortlisting";
+import { Avatar, Button, Card, Empty, Page, Segmented, Select, Table, TextInput, type Col } from "../../ui";
 import { Icon } from "../../icons";
 import { useNav } from "../../nav";
 import { openDrawer, useRecruit } from "../../store";
@@ -25,7 +26,6 @@ const BANDS: { id: string; label: string; test: (n: number) => boolean }[] = [
   { id: "low", label: "Below 750", test: n => n < 750 },
 ];
 
-const AVAIL_TONE: Record<Candidate["availability"], Tone> = { "Actively looking": "ok", "Open to offers": "accent", Passive: "neutral", "Not looking": "neutral" };
 const VIS: Record<Candidate["visibility"], { label: string; tone: Tone; icon: string }> = {
   discoverable: { label: "Discoverable", tone: "teal", icon: "eye" },
   anonymous: { label: "Anonymous", tone: "accent", icon: "eyeOff" },
@@ -45,13 +45,16 @@ export default function TalentCandidates() {
   const [band, setBand] = useState("all");
   const [sector, setSector] = useState("all");
   const [sort, setSort] = useState<SortKey>("index");
+  const [view, setView] = useState<"all" | "segment">("all");
+  const [layout, setLayout] = useState<"table" | "cards">("table");
+  const [showFilters, setShowFilters] = useState(false);
+  const [picked, setPicked] = useState<string[]>([]);
 
   const all = useMemo(() => CANDIDATES.map(c => candidate(s, c.id)), [s]);
   const regions = useMemo(() => uniq(all.map(c => c.region)), [all]);
   const sectors = useMemo(() => uniq(all.map(c => c.sector)), [all]);
 
   const pipelineOf = (id: string) => s.pipeline.filter(p => p.candidateId === id);
-  const liveOffers = (id: string) => s.offers.filter(o => o.candidateId === id && o.visibleToCandidate && !["declined", "withdrawn"].includes(o.status));
 
   const rows = useMemo(() => {
     const needle = q.trim().toLowerCase();
@@ -82,94 +85,100 @@ export default function TalentCandidates() {
   const reset = () => { setQ(""); setStatus("all"); setVis("all"); setAvail("all"); setRegion("all"); setSector("all"); setBand("all"); };
   const avgIndex = rows.length ? Math.round(rows.reduce((t, c) => t + c.recruitIndex, 0) / rows.length) : 0;
   const active = rows.filter(c => c.availability === "Actively looking").length;
-  const open = rows.filter(c => c.availability === "Open to offers").length;
   const inPipeline = rows.filter(c => pipelineOf(c.id).length > 0);
-  const withOffers = rows.filter(c => liveOffers(c.id).length > 0).length;
+
+  const dot = (color: string, square?: boolean) => <span style={{ width: 8, height: 8, flex: "none", borderRadius: square ? 2 : 99, background: color }} />;
+  const health = (n: number) => n >= 850 ? { color: "var(--ok)", label: "Strong" } : n >= 780 ? { color: "var(--warn)", label: "Building" } : { color: "var(--bad)", label: "Early" };
+  const one = (text: ReactNode, color?: string) => <span className="rc-ellipsis" style={{ display: "block", color }}>{text}</span>;
 
   const cols: Col<Candidate>[] = [
-    { key: "name", label: "Professional", width: "minmax(220px, 2fr)", render: c => {
-      const entries = pipelineOf(c.id);
-      const far = entries.reduce((best, p) => Math.max(best, STAGE_ORDER.indexOf(p.stage)), -1);
-      const line = c.status === "placed" ? "Placed with " + c.currentOrg
-        : entries.length ? entries.length + (entries.length === 1 ? " pipeline" : " pipelines") + ", furthest: " + STAGE_LABEL[STAGE_ORDER[far]].toLowerCase()
-        : c.currentOrg;
-      return (
-        <div className="rc-row" style={{ gap: 10 }}>
-          <Avatar initials={c.initials} tint={c.tint} size={30} />
-          <div className="rc-grow">
-            <div className="rc-ellipsis" style={{ fontWeight: 500, color: "var(--ink)" }}>{c.name}</div>
-            <div className="rc-ellipsis" style={{ fontSize: 11.5, color: entries.length && c.status !== "placed" ? "var(--accent)" : "var(--faint)", marginTop: 2 }}>{line}</div>
-          </div>
-        </div>
-      );
+    { key: "name", label: "Professional", width: "minmax(190px, 1.4fr)", render: c => (
+      <div className="rc-row" style={{ gap: 10 }}><Avatar initials={c.initials} tint={c.tint} size={24} /><span className="rc-ellipsis" style={{ color: "var(--ink)" }}>{c.name}</span></div>
+    ) },
+    { key: "title", label: "Title", width: "minmax(170px, 1.5fr)", render: c => one(c.title) },
+    { key: "loc", label: "Location", width: "minmax(140px, 1fr)", render: c => (
+      <div className="rc-row" style={{ gap: 8 }}>
+        <span style={{ flex: "none", padding: "1px 5px", borderRadius: 4, background: "var(--surface-2)", border: "1px solid var(--border)", fontSize: 9.5, fontWeight: 600, color: "var(--dim)" }}>{c.region.slice(0, 3).toUpperCase()}</span>
+        <span className="rc-ellipsis">{c.location}</span>
+      </div>
+    ) },
+    { key: "vis", label: "Visibility", width: "130px", render: c => (
+      <div className="rc-row" style={{ gap: 8 }}>{dot(c.visibility === "discoverable" ? "var(--accent)" : c.visibility === "anonymous" ? "var(--teal)" : "var(--neutral)", true)}{VIS[c.visibility].label}</div>
+    ) },
+    { key: "years", label: "Years", width: "68px", render: c => <span style={{ fontVariantNumeric: "tabular-nums" }}>{c.years}</span> },
+    { key: "idx", label: "Recruit Index", width: "142px", render: c => (
+      <div className="rc-row" style={{ gap: 8 }}>{dot(health(c.recruitIndex).color)}<b style={{ fontWeight: 600, color: "var(--ink)", fontVariantNumeric: "tabular-nums" }}>{c.recruitIndex}</b><span style={{ color: "var(--faint)" }}>{health(c.recruitIndex).label}</span></div>
+    ) },
+    { key: "avail", label: "Availability", width: "140px", render: c => one(c.status === "placed" ? "Placed" : c.availability, "var(--dim)") },
+    { key: "pipe", label: "Pipeline", width: "150px", render: c => {
+      const far = pipelineOf(c.id).reduce((best, p) => Math.max(best, STAGE_ORDER.indexOf(p.stage)), -1);
+      return one(far < 0 ? "None" : STAGE_LABEL[STAGE_ORDER[far]], far < 0 ? "var(--faint)" : undefined);
     } },
-    { key: "title", label: "Title", width: "minmax(170px, 1.5fr)", render: c => <span className="rc-ellipsis" style={{ display: "block" }}>{c.title}</span> },
-    { key: "loc", label: "Location", width: "minmax(120px, 1fr)", render: c => <span className="rc-ellipsis" style={{ display: "block", color: "var(--dim)" }}>{c.location}</span> },
-    { key: "years", label: "Years", width: "62px", align: "right", render: c => <span style={{ fontVariantNumeric: "tabular-nums" }}>{c.years}</span> },
-    { key: "idx", label: "Recruit Index", width: "118px", render: c => (
-      <div>
-        <div style={{ fontWeight: 600, color: "var(--ink)", fontVariantNumeric: "tabular-nums" }}>{c.recruitIndex}</div>
-        <Progress value={c.recruitIndex} max={1000} height={4} style={{ marginTop: 5, width: 72 }} />
-      </div>
-    ) },
-    { key: "avail", label: "Availability", width: "minmax(150px, 1.1fr)", render: c => (
-      <div>
-        <Badge tone={AVAIL_TONE[c.availability]}>{c.availability}</Badge>
-        <div style={{ fontSize: 11, color: "var(--faint)", marginTop: 4 }}>{c.status === "placed" ? "Started new role" : c.noticeWeeks + " weeks' notice"}</div>
-      </div>
-    ) },
-    { key: "vis", label: "Visibility", width: "128px", render: c => <Badge tone={VIS[c.visibility].tone} icon={VIS[c.visibility].icon}>{VIS[c.visibility].label}</Badge> },
-    { key: "cred", label: "Verified", width: "86px", align: "right", render: c => (
-      <span className="rc-row" style={{ gap: 5, justifyContent: "flex-end", color: "var(--ink)" }}><Icon name="verified" size={13} color="var(--teal, var(--ok))" />{c.verifiedCredentials}</span>
-    ) },
-    { key: "comp", label: "Complete", width: "112px", render: c => (
-      <div>
-        <div style={{ fontVariantNumeric: "tabular-nums", color: "var(--ink)" }}>{c.completeness}%</div>
-        <Progress value={c.completeness} tone={c.completeness >= 80 ? "teal" : "warn"} height={4} style={{ marginTop: 5, width: 64 }} />
-      </div>
-    ) },
+    { key: "cred", label: "Verified", width: "90px", render: c => <span style={{ color: "var(--ink)" }}>{c.verifiedCredentials}<span style={{ color: "var(--faint)" }}> checks</span></span> },
+    { key: "comp", label: "Complete", width: "90px", render: c => <span style={{ fontVariantNumeric: "tabular-nums" }}>{c.completeness}%</span> },
   ];
+
+  const open = (c: Candidate) => openDrawer("candidate", c.id, { from: "hq" });
+  const empty = <Empty icon="search" title="No sample profiles match" body="Loosen a filter or clear the search to see the full sample." action={<Button size="sm" onClick={reset}>Clear filters</Button>} />;
+  const caption = "Showing " + rows.length + " sample profiles of " + num(MARKET.registeredProfessionals) + " (illustrative). The Recruit Index is evidence-based decision support: not a credit score, not a judgement of a person, and it never rejects anyone.";
+  const segments = view === "segment" ? sectors.map(x => ({ name: x, list: rows.filter(c => c.sector === x) })).filter(g => g.list.length) : [{ name: "", list: rows }];
 
   return (
     <Page wide eyebrow="RECRUIT HQ · TALENT" title="Talent database"
-      sub={"The " + all.length + " sample profiles behind " + num(MARKET.registeredProfessionals) + " registered professionals. Open anyone to see their full record, pipelines and offers."}
+      sub={num(MARKET.registeredProfessionals) + " registered professionals · " + avgIndex + " average Recruit Index · " + active + " actively looking · " + inPipeline.length + " in a live pipeline"}
       actions={<>
         <Button icon="verified" onClick={() => nav.setTab("verification")}>Verification queue</Button>
-        <Button icon="chart" onClick={() => nav.setTab("overview")}>Marketplace totals</Button>
+        <Button variant="primary" icon="chart" onClick={() => nav.setTab("overview")}>Marketplace totals</Button>
       </>}>
 
-      <Grid cols="rc-g4">
-        <Stat icon="talent" tone="accent" label="Sample profiles shown" value={rows.length + " of " + all.length} sub={num(MARKET.registeredProfessionals) + " registered in the scenario"} />
-        <Stat icon="target" label="Average Recruit Index" value={rows.length ? String(avgIndex) : "None"} sub="evidence-based, out of 1,000" />
-        <Stat icon="trendUp" tone="ok" label="Actively looking" value={String(active)} sub={open + " more open to offers"} />
-        <Stat icon="hiring" tone="teal" label="In a live pipeline" value={String(inPipeline.length)} sub={withOffers + (withOffers === 1 ? " holds an offer" : " hold offers")} onClick={() => nav.go("hq.roles", "pipelines")} />
-      </Grid>
-
-      <Card pad={16}>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(168px, 1fr))", gap: 10 }}>
-          <div style={{ position: "relative", gridColumn: "span 2", minWidth: 0 }}>
-            <span style={{ position: "absolute", left: 13, top: 0, bottom: 0, display: "flex", alignItems: "center", color: "var(--faint)", pointerEvents: "none" }}><Icon name="search" size={14} /></span>
-            <TextInput value={q} onChange={e => setQ(e.target.value)} placeholder="Search name, title, employer or skill" style={{ paddingLeft: 36 }} />
+      <Card pad={0} style={{ overflow: "hidden" }}>
+        <div className="rc-viewtabs" role="tablist">
+          <button role="tab" aria-selected={view === "all"} onClick={() => setView("all")}><Icon name="talent" size={14} />All professionals</button>
+          <button role="tab" aria-selected={view === "segment"} onClick={() => setView("segment")}><Icon name="layers" size={14} />By sector</button>
+        </div>
+        <div className="rc-row rc-wrap" style={{ gap: 8, padding: 14 }}>
+          <div style={{ position: "relative", flex: "0 1 300px", minWidth: 200 }}>
+            <span style={{ position: "absolute", left: 11, top: 0, bottom: 0, display: "flex", alignItems: "center", color: "var(--faint)", pointerEvents: "none" }}><Icon name="search" size={14} /></span>
+            <TextInput value={q} onChange={e => setQ(e.target.value)} placeholder="Search name, title, employer or skill" style={{ paddingLeft: 34 }} />
           </div>
-          <Select value={status} onChange={setStatus} options={[{ value: "all", label: "Any status" }, { value: "active", label: "Active" }, { value: "placed", label: "Placed" }]} />
-          <Select value={vis} onChange={setVis} options={[{ value: "all", label: "Any visibility" }, { value: "discoverable", label: "Discoverable" }, { value: "anonymous", label: "Anonymous" }, { value: "hidden", label: "Hidden" }]} />
-          <Select value={avail} onChange={setAvail} options={[{ value: "all", label: "Any availability" }, "Actively looking", "Open to offers", "Passive", "Not looking"]} />
-          <Select value={region} onChange={setRegion} options={[{ value: "all", label: "Any region" }, ...regions]} />
-          <Select value={band} onChange={setBand} options={BANDS.map(b => ({ value: b.id, label: b.label }))} />
-          <Select value={sector} onChange={setSector} options={[{ value: "all", label: "Any sector" }, ...sectors]} />
-        </div>
-        <div className="rc-row rc-wrap" style={{ gap: 10, marginTop: 12 }}>
-          <span style={{ fontSize: 12, color: "var(--faint)" }}>Sort by</span>
-          <Segmented size="sm" value={sort} onChange={setSort}
-            options={[{ id: "index", label: "Recruit Index" }, { id: "complete", label: "Completeness" }, { id: "years", label: "Experience" }, { id: "name", label: "Name" }]} />
-          <span className="rc-grow" />
+          <Button icon="settings" onClick={() => setShowFilters(v => !v)}>Filter</Button>
+          <div style={{ flex: "0 0 220px" }}>
+            <Select value={sort} onChange={v => setSort(v as SortKey)} options={[{ value: "index", label: "Sort: Recruit Index" }, { value: "complete", label: "Sort: Completeness" }, { value: "years", label: "Sort: Experience" }, { value: "name", label: "Sort: Name" }]} />
+          </div>
           {filtered && <Button size="sm" variant="ghost" icon="x" onClick={reset}>Clear filters</Button>}
+          <span className="rc-grow" />
+          <span style={{ fontSize: 12.5, color: "var(--faint)" }}>{rows.length} of {all.length} profiles</span>
+          <Segmented size="sm" value={layout} onChange={setLayout} options={[{ id: "table", label: "Table" }, { id: "cards", label: "Cards" }]} />
         </div>
+        {showFilters && (
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(168px, 1fr))", gap: 8, padding: "0 14px 14px" }}>
+            <Select value={status} onChange={setStatus} options={[{ value: "all", label: "Any status" }, { value: "active", label: "Active" }, { value: "placed", label: "Placed" }]} />
+            <Select value={vis} onChange={setVis} options={[{ value: "all", label: "Any visibility" }, { value: "discoverable", label: "Discoverable" }, { value: "anonymous", label: "Anonymous" }, { value: "hidden", label: "Hidden" }]} />
+            <Select value={avail} onChange={setAvail} options={[{ value: "all", label: "Any availability" }, "Actively looking", "Open to offers", "Passive", "Not looking"]} />
+            <Select value={region} onChange={setRegion} options={[{ value: "all", label: "Any region" }, ...regions]} />
+            <Select value={band} onChange={setBand} options={BANDS.map(b => ({ value: b.id, label: b.label }))} />
+            <Select value={sector} onChange={setSector} options={[{ value: "all", label: "Any sector" }, ...sectors]} />
+          </div>
+        )}
       </Card>
 
-      <Table cols={cols} rows={rows} onRow={c => openDrawer("candidate", c.id, { from: "hq" })}
-        empty={<Empty icon="search" title="No sample profiles match" body="Loosen a filter or clear the search to see the full sample." action={<Button size="sm" onClick={reset}>Clear filters</Button>} />}
-        caption={"Showing " + rows.length + " sample profiles of " + num(MARKET.registeredProfessionals) + " (illustrative). The Recruit Index is evidence-based decision support: not a credit score, not a judgement of a person, and it never rejects anyone."} />
+      <Shortlisting picked={picked} onClear={() => setPicked([])} />
+
+      {!rows.length ? <Card>{empty}</Card> : layout === "table" ? segments.map(g => (
+        <div key={g.name || "all"} className="rc-col" style={{ gap: 8 }}>
+          {g.name && <div style={{ fontSize: 13, fontWeight: 600 }}>{g.name} <span style={{ color: "var(--faint)", fontWeight: 500 }}>{g.list.length}</span></div>}
+          <Table cols={cols} rows={g.list} onRow={open} select={{ ids: picked, onChange: setPicked }} caption={g.name ? undefined : caption} />
+        </div>
+      )) : (
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: 12 }}>
+          {rows.map(c => (
+            <Card key={c.id} pad={16} onClick={() => open(c)}>
+              <div className="rc-row" style={{ gap: 11 }}><Avatar initials={c.initials} tint={c.tint} size={36} /><div className="rc-grow"><div className="rc-ellipsis" style={{ fontWeight: 600, fontSize: 13.5 }}>{c.name}</div><div className="rc-ellipsis" style={{ fontSize: 12, color: "var(--dim)", marginTop: 2 }}>{c.title}</div></div></div>
+              <div className="rc-row" style={{ gap: 8, marginTop: 14, fontSize: 12.5 }}>{dot(health(c.recruitIndex).color)}<b style={{ fontWeight: 600 }}>{c.recruitIndex}</b><span style={{ color: "var(--faint)" }}>{health(c.recruitIndex).label}</span><span className="rc-grow" /><span style={{ color: "var(--dim)" }}>{c.location}</span></div>
+            </Card>
+          ))}
+        </div>
+      )}
     </Page>
   );
 }

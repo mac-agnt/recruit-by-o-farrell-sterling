@@ -187,7 +187,7 @@ function SimView() {
           <Card title={p.title} sub={p.industry + (p.adjacent ? ", adjacent industry" : ", same sector")} action={<DemoTag>Illustrative projection</DemoTag>}>
             <RangeBar min={lo} max={hi} band={p.salary} scenario={[res.lo, res.hi]} marker={c.salaryCurrent} markerLabel="You" format={eurK} />
             <div className="rc-row rc-wrap" style={{ gap: 14, fontSize: 11.5, color: "var(--dim)" }}>
-              <span className="rc-row" style={{ gap: 6 }}><span style={{ width: 16, height: 8, borderRadius: 999, background: "linear-gradient(90deg, #4263EB, var(--teal, #16B8A6))" }} />Role range today</span>
+              <span className="rc-row" style={{ gap: 6 }}><span style={{ width: 16, height: 8, borderRadius: 999, background: "linear-gradient(90deg, var(--accent), var(--teal))" }} />Role range today</span>
               <span className="rc-row" style={{ gap: 6 }}><span style={{ width: 16, height: 8, borderRadius: 999, border: "1.5px dashed var(--warn)" }} />Your projected range</span>
             </div>
 

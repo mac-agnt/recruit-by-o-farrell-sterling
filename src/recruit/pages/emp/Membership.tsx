@@ -38,7 +38,7 @@ export default function Membership() {
       </>}>
 
       <Grid cols="rc-g-3-2">
-        <Card pad={24} style={{ background: "linear-gradient(140deg, color-mix(in oklab, #4263EB 15%, var(--surface)) 0%, var(--surface) 62%)" }}>
+        <Card pad={24} style={{ background: "var(--surface)" }}>
           <div className="rc-row rc-wrap" style={{ gap: 8 }}>
             <Label>{changed ? "Plan preview" : "Current plan"}</Label>
             <span className="rc-grow" />
@@ -190,7 +190,7 @@ function BandScale({ tiers, employees, bandId, planId }: { tiers: Tier[]; employ
                   </div>
                 )}
               </div>
-              <div style={{ height: 10, borderRadius: 999, background: here ? "linear-gradient(90deg, #4263EB, var(--teal, #16B8A6))" : t.id === planId ? "var(--accent-soft)" : "var(--track)" }} />
+              <div style={{ height: 10, borderRadius: 999, background: here ? "linear-gradient(90deg, var(--accent), var(--teal))" : t.id === planId ? "var(--accent-soft)" : "var(--track)" }} />
               <div style={{ fontSize: 11, fontWeight: here ? 600 : 500, color: here ? "var(--ink)" : "var(--dim)", marginTop: 7 }} className="rc-ellipsis">{t.label}</div>
               <div style={{ fontSize: 10, color: "var(--faint)", fontFamily: "var(--mono)", marginTop: 2 }} className="rc-ellipsis">{t.band.replace(" employees", "")}</div>
             </div>

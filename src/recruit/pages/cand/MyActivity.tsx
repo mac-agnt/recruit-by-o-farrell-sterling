@@ -182,7 +182,7 @@ export default function MyActivity() {
                   sub={(v?.title || "Role") + " · " + (emp?.name || "") + " · " + i.format} onClick={() => openDrawer("vacancy", i.vacancyId)} />;
               })}
               {openOffers.map(o => (
-                <NextRow key={o.id} icon="offers" tone="var(--teal, #16B8A6)" title={"Offer from " + (EMPLOYER_BY_ID[o.employerId]?.short || "an employer") + ": reply by " + o.expires}
+                <NextRow key={o.id} icon="offers" tone="var(--teal)" title={"Offer from " + (EMPLOYER_BY_ID[o.employerId]?.short || "an employer") + ": reply by " + o.expires}
                   sub={o.title} onClick={() => nav.go("cand.offers", "incoming")} />
               ))}
               {pendingIntros.map(i => {
@@ -227,7 +227,7 @@ function Row({ item }: { item: Item }) {
     <div onClick={item.open} className={item.open ? "rc-rowhover" : undefined}
       style={{ display: "flex", gap: 12, alignItems: "flex-start", padding: "11px 8px", margin: "0 -8px", borderRadius: 10 }}>
       <span style={{ width: 30, height: 30, borderRadius: 10, flex: "none", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--surface-2)", border: "1px solid var(--border)",
-        color: item.kind === "offers" ? "var(--teal, #16B8A6)" : item.kind === "learning" ? "#f0a33e" : item.kind === "profile" ? "#c8b4f0" : "var(--accent)" }}>
+        color: item.kind === "offers" ? "var(--teal)" : item.kind === "learning" ? "#f0a33e" : item.kind === "profile" ? "#7fe0d2" : "var(--accent)" }}>
         <Icon name={item.icon} size={14} />
       </span>
       <div className="rc-grow" style={{ minWidth: 0 }}>

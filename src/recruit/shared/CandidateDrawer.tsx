@@ -318,7 +318,7 @@ const Quiet = ({ children }: { children: ReactNode }) => <div style={{ fontSize:
 
 function IndexBlock({ c }: { c: Candidate }) {
   return (
-    <div style={{ padding: "16px 18px", borderRadius: "var(--card-r, 18px)", border: "1px solid var(--border)", background: "linear-gradient(150deg, color-mix(in oklab, #4263EB 14%, var(--surface)) 0%, var(--surface) 70%)" }}>
+    <div style={{ padding: "16px 18px", borderRadius: "var(--card-r, 18px)", border: "1px solid var(--border)", background: "var(--surface)" }}>
       <div className="rc-row" style={{ alignItems: "baseline", gap: 8 }}>
         <Label>Recruit Index</Label>
         <span style={{ marginLeft: "auto", fontSize: 11, color: "var(--faint)" }}>out of 1,000</span>

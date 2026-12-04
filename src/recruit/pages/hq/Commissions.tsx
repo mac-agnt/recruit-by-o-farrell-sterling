@@ -117,7 +117,7 @@ export default function Commissions() {
               <Slider label="Average placement salary" value={salary} min={30000} max={150000} step={1000} onChange={setSalary} display={eur(salary)} />
               <BarList max={agencyPer} items={[
                 { label: "Agency fee per hire", value: agencyPer, display: eur(agencyPer), color: "var(--warn)" },
-                { label: "Recruit fee per hire", value: feePer, display: eur(feePer), color: "var(--teal, #16B8A6)" },
+                { label: "Recruit fee per hire", value: feePer, display: eur(feePer), color: "var(--teal)" },
               ]} />
             </div>
             <div className="rc-col" style={{ gap: 10 }}>

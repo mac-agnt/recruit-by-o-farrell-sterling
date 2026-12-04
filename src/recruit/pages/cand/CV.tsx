@@ -253,7 +253,7 @@ function CareerLine({ c }: { c: Candidate }) {
       {roles.map((e, i) => (
         <div key={e.role + e.from} style={{ flex: "1 1 120px", minWidth: 120, position: "relative", paddingRight: 10 }}>
           <div className="rc-row" style={{ gap: 0 }}>
-            <span style={{ width: 10, height: 10, borderRadius: 3, background: i === roles.length - 1 ? "var(--accent)" : "var(--teal, #16B8A6)", flex: "none" }} />
+            <span style={{ width: 10, height: 10, borderRadius: 3, background: i === roles.length - 1 ? "var(--accent)" : "var(--teal)", flex: "none" }} />
             {i < roles.length - 1 && <span style={{ flex: 1, height: 2, background: "var(--border-strong)", marginLeft: 6 }} />}
           </div>
           <div style={{ fontFamily: "var(--mono)", fontSize: 10.5, color: "var(--faint)", marginTop: 8 }}>{(e.from.match(/\d{4}/) || [""])[0]}</div>
@@ -281,7 +281,7 @@ function Done({ c, file, source, items }: { c: Candidate; file: string; source: 
   const open = () => { resetCv(); nav.go("cand.profile", "profile"); };
   return (
     <div className="rc-col rc-rise" style={{ gap: 14 }}>
-      <Card pad={24} style={{ background: "linear-gradient(140deg, color-mix(in oklab, #16B8A6 14%, var(--surface)) 0%, color-mix(in oklab, #4263EB 8%, var(--surface)) 60%, var(--surface) 100%)" }}>
+      <Card pad={24} style={{ background: "var(--surface)" }}>
         <div className="rc-row rc-wrap" style={{ gap: 18, alignItems: "flex-start" }}>
           <span style={{ width: 52, height: 52, borderRadius: 16, background: "var(--teal-soft, var(--ok-soft))", color: "var(--teal, var(--ok))", display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}><Icon name="check" size={24} stroke={2.4} /></span>
           <div className="rc-grow" style={{ minWidth: 260 }}>

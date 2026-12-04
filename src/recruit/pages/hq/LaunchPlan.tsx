@@ -14,7 +14,7 @@ type Filter = "all" | Status;
 type Item = (typeof LAUNCH_PLAN)[number]["items"][number];
 
 const STATUS: Record<Status, { color: string; tone: "teal" | "accent" | "neutral" }> = {
-  "Done": { color: "var(--teal, #16B8A6)", tone: "teal" },
+  "Done": { color: "var(--teal)", tone: "teal" },
   "In progress": { color: "var(--accent)", tone: "accent" },
   "Planned": { color: "var(--neutral)", tone: "neutral" },
 };
@@ -144,7 +144,7 @@ export default function LaunchPlan() {
           const st = p.status as Status;
           return (
             <Card key={p.phase} pad={18} tone={st === "In progress" ? "accent" : undefined}
-              style={st === "Planned" ? { background: "transparent", borderStyle: "dashed" } : { background: "linear-gradient(160deg, color-mix(in oklab, #4263EB 10%, var(--surface)) 0%, var(--surface) 60%)" }}>
+              style={st === "Planned" ? { background: "transparent", borderStyle: "dashed" } : { background: "var(--surface)" }}>
               <div className="rc-row" style={{ gap: 8, alignItems: "flex-start" }}>
                 <div className="rc-grow">
                   <div style={{ fontSize: 15, fontWeight: 600, letterSpacing: "-.2px" }}>{p.phase}</div>

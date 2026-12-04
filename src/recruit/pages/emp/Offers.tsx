@@ -165,7 +165,7 @@ function OfferDetail({ o, s, onEdit, onWithdraw, onMessage, onPlacements, onNew 
 
   return (
     <div className="rc-col" style={{ gap: 14, minWidth: 0 }}>
-      <Card pad={22} style={{ background: "linear-gradient(140deg, color-mix(in oklab, #4263EB 13%, var(--surface)) 0%, var(--surface) 60%)" }}>
+      <Card pad={22} style={{ background: "var(--surface)" }}>
         <div className="rc-row rc-wrap" style={{ gap: 14, alignItems: "flex-start" }}>
           <PersonAvatar c={c} hidden={p.hidden} size={48} />
           <div className="rc-grow" style={{ minWidth: 220 }}>
@@ -240,7 +240,7 @@ function OfferDetail({ o, s, onEdit, onWithdraw, onMessage, onPlacements, onNew 
         <Card title="Against expectations" sub="Where the base salary sits" action={<DemoTag />}>
           <RangeBar min={lo} max={hi} band={c.marketRange} scenario={vis.showSalary ? exp : null} marker={o.salary} markerLabel="Offer" format={eurK} />
           <div className="rc-row rc-wrap" style={{ gap: 14, fontSize: 11.5, color: "var(--faint)", marginTop: 2 }}>
-            <span className="rc-row" style={{ gap: 6 }}><span style={{ width: 14, height: 6, borderRadius: 3, background: "linear-gradient(90deg, #4263EB, var(--teal, #16B8A6))" }} />Market range (illustrative)</span>
+            <span className="rc-row" style={{ gap: 6 }}><span style={{ width: 14, height: 6, borderRadius: 3, background: "linear-gradient(90deg, var(--accent), var(--teal))" }} />Market range (illustrative)</span>
             {vis.showSalary && <span className="rc-row" style={{ gap: 6 }}><span style={{ width: 14, height: 8, borderRadius: 4, border: "1.5px dashed var(--warn)" }} />{p.first}'s stated expectation</span>}
           </div>
           {position && <div style={{ marginTop: 12 }}><Badge tone={position.tone} icon={position.tone === "ok" ? "check" : "info"}>{position.text}</Badge></div>}

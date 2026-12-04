@@ -3,7 +3,7 @@ import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode 
 /* SVG charts drawn from data, measured to their container so text never
    stretches. Colours are Pulse tokens; every chart has real axes or labels. */
 
-export const SERIES_COLORS = ["var(--accent)", "var(--teal, #16B8A6)", "#f0a33e", "#c8b4f0", "#f07a9d", "#7fd0f0"];
+export const SERIES_COLORS = ["var(--accent)", "var(--teal)", "#f0a33e", "#7fe0d2", "#f07a9d", "#7fd0f0"];
 
 function useWidth<T extends HTMLElement>(): [React.RefObject<T>, number] {
   const ref = useRef<T>(null);
@@ -241,8 +241,8 @@ export function Gauge({ value, max = 1000, size = 220, label, sub, thickness = 1
       <svg width={size} height={size} style={{ position: "absolute", top: 0, left: 0 }}>
         <defs>
           <linearGradient id={gid} x1="0" x2="1" y1="1" y2="0">
-            <stop offset="0%" stopColor="#4263EB" />
-            <stop offset="100%" stopColor="var(--teal, #16B8A6)" />
+            <stop offset="0%" stopColor="var(--accent)" />
+            <stop offset="100%" stopColor="var(--teal)" />
           </linearGradient>
         </defs>
         <path d={arc(0, sweep)} fill="none" stroke="var(--track)" strokeWidth={thickness} strokeLinecap="round" />
@@ -283,7 +283,7 @@ export function RangeBar({ min, max, band, scenario, marker, markerLabel = "Curr
     <div style={{ position: "relative", height, marginTop: 6 }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 26, height: 10, borderRadius: 999, background: "var(--track)" }} />
       <div title="Estimated market range" style={{ position: "absolute", top: 24, height: 14, left: pos(band[0]) + "%", width: pos(band[1]) - pos(band[0]) + "%", borderRadius: 999,
-        background: "linear-gradient(90deg, #4263EB, var(--teal, #16B8A6))", boxShadow: "0 0 18px var(--accent-soft)", transition: "left .6s var(--ease), width .6s var(--ease)" }} />
+        background: "linear-gradient(90deg, var(--accent), var(--teal))", boxShadow: "0 0 18px var(--accent-soft)", transition: "left .6s var(--ease), width .6s var(--ease)" }} />
       {scenario && (
         <div title="Scenario range" style={{ position: "absolute", top: 21, height: 20, left: pos(scenario[0]) + "%", width: Math.max(1, pos(scenario[1]) - pos(scenario[0])) + "%", borderRadius: 999,
           border: "1.5px dashed var(--warn)", transition: "left .6s var(--ease), width .6s var(--ease)" }} />
@@ -329,9 +329,9 @@ export function Funnel({ stages, format = (v: number) => String(v) }: { stages: 
               {s.note && <div style={{ fontSize: 10.5, color: "var(--faint)", marginTop: 2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.note}</div>}
             </div>
             <div style={{ position: "relative", height: 30 }}>
-              <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: w + "%", borderRadius: 8, background: "linear-gradient(90deg, color-mix(in oklab, #4263EB " + (90 - i * 10) + "%, var(--teal, #16B8A6)), color-mix(in oklab, #4263EB " + (70 - i * 10) + "%, var(--teal, #16B8A6)))",
+              <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: w + "%", borderRadius: 8, background: "var(--accent-fill, var(--accent))", opacity: Math.max(.45, 1 - i * .1),
                 transformOrigin: "left", animation: "rcGrow .9s cubic-bezier(.16,1,.3,1) " + i * 70 + "ms both", display: "flex", alignItems: "center", paddingLeft: 10 }}>
-                <span style={{ fontSize: 12, fontWeight: 600, color: "#fff", whiteSpace: "nowrap", textShadow: "0 1px 2px rgba(0,0,0,.3)" }}>{format(s.value)}</span>
+                <span style={{ fontSize: 12, fontWeight: 600, color: "var(--on-accent)", whiteSpace: "nowrap" }}>{format(s.value)}</span>
               </div>
             </div>
             <div style={{ textAlign: "right", fontFamily: "var(--mono)", fontSize: 10.5, color: conv === null ? "var(--faint)" : "var(--dim)" }}>{conv === null ? "start" : conv.toFixed(conv < 10 ? 1 : 0) + "%"}</div>

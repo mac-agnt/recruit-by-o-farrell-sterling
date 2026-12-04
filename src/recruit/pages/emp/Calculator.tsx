@@ -13,7 +13,7 @@ import { HV_MEMBERSHIP, yearTotals } from "./hiringKit";
 
 const pctLabel = (r: number) => { const v = Math.round(r * 1000) / 10; return (Number.isInteger(v) ? v : v.toFixed(1)) + "%"; };
 const PRESETS = [15, 20, 25, 30, 35];
-const HATCH = "repeating-linear-gradient(135deg, color-mix(in oklab, var(--teal, #16B8A6) 30%, transparent) 0 6px, color-mix(in oklab, var(--teal, #16B8A6) 12%, transparent) 6px 12px)";
+const HATCH = "repeating-linear-gradient(135deg, color-mix(in oklab, var(--teal) 30%, transparent) 0 6px, color-mix(in oklab, var(--teal) 12%, transparent) 6px 12px)";
 
 interface CompRow { label: string; agency: ReactNode; recruit: ReactNode; strong?: boolean }
 
@@ -73,7 +73,7 @@ export default function Calculator() {
           </div>
         </Card>
 
-        <Card pad={24} style={{ display: "flex", flexDirection: "column", background: "linear-gradient(150deg, color-mix(in oklab, #4263EB 14%, var(--surface)) 0%, var(--surface) 46%, color-mix(in oklab, #16B8A6 9%, var(--surface)) 100%)" }}>
+        <Card pad={24} style={{ display: "flex", flexDirection: "column", background: "var(--surface)" }}>
           <div className="rc-row" style={{ gap: 8 }}>
             <Label>For one hire at {eur(salary)}</Label>
             <span className="rc-grow" />
@@ -85,7 +85,7 @@ export default function Calculator() {
               <div style={{ fontSize: "clamp(30px, 3.4vw, 42px)", fontWeight: 600, letterSpacing: "-1.6px", lineHeight: 1.05, marginTop: 8, color: r.gross >= 0 ? "var(--accent)" : "var(--warn)", fontVariantNumeric: "tabular-nums" }}>{eur(r.gross)}</div>
               <div style={{ fontSize: 12, color: "var(--faint)", marginTop: 8 }}>Agency fee minus Recruit's success fee</div>
             </div>
-            <div style={{ padding: "16px 18px", borderRadius: 18, border: "1px solid color-mix(in oklab, var(--teal, #16B8A6) 45%, transparent)", background: "color-mix(in oklab, var(--teal, #16B8A6) 14%, var(--surface))" }}>
+            <div style={{ padding: "16px 18px", borderRadius: 18, border: "1px solid color-mix(in oklab, var(--teal) 45%, transparent)", background: "color-mix(in oklab, var(--teal) 14%, var(--surface))" }}>
               <div style={{ fontSize: 12, color: "var(--body)" }}>First-year saving after membership</div>
               <div style={{ fontSize: "clamp(30px, 3.4vw, 42px)", fontWeight: 600, letterSpacing: "-1.6px", lineHeight: 1.05, marginTop: 8, color: cheaper ? "var(--teal, var(--ok))" : "var(--warn)", fontVariantNumeric: "tabular-nums" }}>{eur(r.net)}</div>
               <div style={{ fontSize: 12, color: "var(--dim)", marginTop: 8 }}>{includeMembership ? "After the " + eur(membership) + " " + planName + " membership" : "Membership not included"}</div>
@@ -99,12 +99,12 @@ export default function Calculator() {
               layers={[
                 ...(cheaper ? [{ from: recruitTotal / scale, to: r.agencyFee / scale, bg: HATCH }] : []),
                 { from: 0, to: r.recruitFee / scale, bg: "var(--accent-fill, var(--accent))" },
-                { from: r.recruitFee / scale, to: recruitTotal / scale, bg: "var(--teal, #16B8A6)" },
+                { from: r.recruitFee / scale, to: recruitTotal / scale, bg: "var(--teal)" },
               ]} />
             <div className="rc-row rc-wrap" style={{ gap: 16, fontSize: 11.5, color: "var(--dim)" }}>
               <Key bg="color-mix(in oklab, var(--warn) 78%, var(--surface))">Agency fee</Key>
               <Key bg="var(--accent)">Recruit success fee</Key>
-              {includeMembership && <Key bg="var(--teal, #16B8A6)">Membership</Key>}
+              {includeMembership && <Key bg="var(--teal)">Membership</Key>}
               {cheaper && <Key bg={HATCH}>What you keep</Key>}
             </div>
           </div>
@@ -238,7 +238,7 @@ function SavingBars({ values, pick, onPick }: { values: number[]; pick: number; 
             <button key={i} onClick={() => onPick(i + 1)} aria-label={(i + 1) + (i ? " hires: " : " hire: ") + eur(v)} title={(i + 1) + (i ? " hires: " : " hire: ") + eur(v)} className="rc-focus"
               style={{ position: "relative", height: "100%", padding: 0, border: 0, background: "none", cursor: "pointer", display: "flex", alignItems: "flex-end" }}>
               {on && <span style={{ position: "absolute", left: "50%", bottom: "calc(" + Math.max(4, (v / max) * 100) + "% + 6px)", transform: "translateX(-50%)", fontSize: 10.5, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{eurK(v)}</span>}
-              <span style={{ width: "100%", height: "100%", borderRadius: 6, background: on ? "var(--teal, #16B8A6)" : "color-mix(in oklab, var(--teal, #16B8A6) 30%, var(--surface-2))",
+              <span style={{ width: "100%", height: "100%", borderRadius: 6, background: on ? "var(--teal)" : "color-mix(in oklab, var(--teal) 30%, var(--surface-2))",
                 transform: "scaleY(" + Math.max(0.03, v / max) + ")", transformOrigin: "bottom", transition: "transform .45s cubic-bezier(.16,1,.3,1), background .2s var(--ease)" }} />
             </button>
           );

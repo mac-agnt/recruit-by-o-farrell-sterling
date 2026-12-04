@@ -47,7 +47,7 @@ export default function CandidateDashboard() {
 
       {/* Hero band: index, value and the four numbers that matter */}
       <Grid cols="rc-g-3-2">
-        <Card pad={24} style={{ background: "linear-gradient(140deg, color-mix(in oklab, #4263EB 16%, var(--surface)) 0%, var(--surface) 55%)" }}>
+        <Card pad={24} style={{ background: "var(--surface)" }}>
           <div className="rc-row rc-wrap" style={{ gap: 26, alignItems: "center" }}>
             <Gauge value={c.recruitIndex} label="Recruit Index out of 1,000" sub={<Badge tone="teal" icon="trendUp">{c.verifiedCredentials} verified credentials</Badge>} size={230} />
             <div className="rc-grow" style={{ minWidth: 240 }}>
@@ -73,7 +73,7 @@ export default function CandidateDashboard() {
             {gap > 0 && <BriefLine icon="value" tone="var(--teal, var(--ok))" text={"Your estimated range sits " + eurK(gap) + " to " + eurK(c.marketRange[1] - c.salaryCurrent) + " above your current salary. Experience and verified results carry most of that."} />}
             {roles[0] && <BriefLine icon="jobs" tone="var(--accent)" text={roles[0].v.title + " at " + (EMPLOYER_BY_ID[roles[0].v.employerId]?.short || "") + " is your strongest match at " + roles[0].m.score + "%."} />}
             {courses[0] && <BriefLine icon="learning" tone="#f0a33e" text={courses[0].title + " is the qualification most linked to higher-paid roles for profiles like yours."} />}
-            {topPath && topPath.adjacent && <BriefLine icon="explorer" tone="#c8b4f0" text={"Your skills also travel: " + topPath.title + " (" + topPath.alignment + "% alignment)."} />}
+            {topPath && topPath.adjacent && <BriefLine icon="explorer" tone="#7fe0d2" text={"Your skills also travel: " + topPath.title + " (" + topPath.alignment + "% alignment)."} />}
             {pendingItems > 0 && <BriefLine icon="clock" tone="var(--warn)" text={pendingItems + " item" + (pendingItems > 1 ? "s are" : " is") + " waiting on verification. Verified evidence lifts your index."} />}
           </div>
           <Note style={{ marginTop: 14 }}>Estimates are decision support from illustrative demo benchmarks, not guarantees. Employers make hiring decisions.</Note>
@@ -107,7 +107,7 @@ export default function CandidateDashboard() {
           <LineChart height={230} labels={history.map(h => h.year)} yFormat={v => eurK(v)}
             series={[
               { name: "Your salary", values: history.map(h => h.salary), color: "var(--accent)", area: true },
-              { name: "Market benchmark", values: history.map(h => h.market), color: "var(--teal, #16B8A6)", dashed: true },
+              { name: "Market benchmark", values: history.map(h => h.market), color: "var(--teal)", dashed: true },
             ]} />
         </Card>
         <Card title="Profile verification" sub={verifiedSkills + " of " + c.skills.length + " skills verified"}

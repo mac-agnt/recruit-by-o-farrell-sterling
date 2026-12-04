@@ -628,7 +628,7 @@ export default function Relationships() {
             <Button size="sm" variant="ghost" icon="refresh" onClick={() => { setJourney(null); setHidden([]); setTrail([DEFAULT_FOCUS]); }}>Reset</Button>
           </div>
 
-          <div ref={wrap} style={{ position: "relative", height: h, background: "radial-gradient(circle at 50% 50%, color-mix(in oklab, #4263EB 11%, var(--surface)) 0%, var(--surface) 58%)" }}
+          <div ref={wrap} style={{ position: "relative", height: h, background: "radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--accent) 11%, var(--surface)) 0%, var(--surface) 58%)" }}
             onMouseLeave={() => setHover(null)}>
             {w > 0 && (
               <svg width={w} height={h} style={{ display: "block" }} role="group" aria-label={"Records connected to " + center.label}>

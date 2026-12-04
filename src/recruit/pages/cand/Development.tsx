@@ -145,7 +145,7 @@ export default function Development() {
               const enrolled = !!g.course && enrolledIds.has(g.course.id);
               return (
                 <div key={g.id} className="rc-row rc-wrap" style={{ gap: 12, padding: "11px 0", borderTop: "1px solid var(--border)" }}>
-                  <span style={{ width: 28, height: 28, borderRadius: 9, background: "var(--surface-2)", color: g.course ? "#f0a33e" : "#c8b4f0", display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}>
+                  <span style={{ width: 28, height: 28, borderRadius: 9, background: "var(--surface-2)", color: g.course ? "#f0a33e" : "#7fe0d2", display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}>
                     <Icon name={g.course ? "learning" : "target"} size={14} />
                   </span>
                   <div className="rc-grow" style={{ minWidth: 220 }}>
@@ -172,7 +172,7 @@ export default function Development() {
 
           <Card title="How each step may change your opportunities" sub="Illustrative effect in selected relevant roles" action={<DemoTag />}>
             {effectCourses.length > 0 && (
-              <BarList items={effectCourses.map(cr => ({ label: cr.title, value: cr.impact[1], display: impactText(cr.impact), color: enrolledIds.has(cr.id) ? "var(--teal, #16B8A6)" : undefined }))} />
+              <BarList items={effectCourses.map(cr => ({ label: cr.title, value: cr.impact[1], display: impactText(cr.impact), color: enrolledIds.has(cr.id) ? "var(--teal)" : undefined }))} />
             )}
             {actions.length > 0 && (
               <div style={{ marginTop: effectCourses.length ? 16 : 0, paddingTop: effectCourses.length ? 12 : 0, borderTop: effectCourses.length ? "1px solid var(--border)" : 0 }}>

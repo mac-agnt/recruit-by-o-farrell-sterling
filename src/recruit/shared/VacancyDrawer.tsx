@@ -8,6 +8,7 @@ import { CAREER_PATHS, EMPLOYER_BY_ID, STAGES } from "../data";
 import type { Vacancy } from "../data/types";
 import { alignmentTone, matchScore } from "../match";
 import { eur, num, plural } from "../format";
+import { cover, employerPhoto } from "../media";
 import { ApplyModal, OFFER_STATUS, Reasons, VISIBLE_STAGES, activeApplication, noticeFit, postedLabel, savedStyle, type Tone } from "./opportunityKit";
 
 /* The one vacancy detail view, opened from candidate, employer and HQ pages.
@@ -114,6 +115,8 @@ export default function VacancyDrawer({ id, onClose, ctx }: { id: string; onClos
         badge={<Badge tone={STATUS_TONE[v.status]} dot>{STATUS_LABEL[v.status]}</Badge>}
         sub={(emp?.name || "Employer") + ", " + v.location} footer={footer}>
 
+        <div aria-hidden="true" style={{ height: 190, flex: "none", borderRadius: "var(--r-sm, 12px)", background: cover(employerPhoto(v.employerId), 1200) }} />
+
         {/* Employer */}
         <div className="rc-row" style={{ gap: 12, padding: "13px 14px", borderRadius: "var(--r-sm, 12px)", background: "var(--surface-2)", border: "1px solid var(--border)" }}>
           <Avatar initials={emp?.initials || "?"} tint={emp?.tint} size={40} square />
@@ -131,7 +134,7 @@ export default function VacancyDrawer({ id, onClose, ctx }: { id: string; onClos
         {/* The candidate's own match */}
         {isCand && (
           <div style={{ marginTop: 16, padding: "16px 16px 14px", borderRadius: "var(--r-sm, 12px)", border: "1px solid var(--accent-line)",
-            background: "linear-gradient(140deg, color-mix(in oklab, #4263EB 14%, var(--surface)) 0%, var(--surface) 70%)" }}>
+            background: "var(--surface)" }}>
             <div className="rc-row" style={{ alignItems: "flex-start", gap: 14 }}>
               <div className="rc-grow">
                 <Label>Your match</Label>

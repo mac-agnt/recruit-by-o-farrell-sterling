@@ -78,7 +78,7 @@ export default function Pipelines() {
         <Card tone="accent" title={"Harbourview's General Manager search"}
           sub={"The most advanced pipeline in the sample: " + hv.entries.length + " people, " + hvAtOffer.length + " at offer stage or beyond."}
           action={<Button size="sm" iconRight="arrowRight" onClick={() => openDrawer("vacancy", HV_GM)}>Open vacancy</Button>}
-          style={{ background: "linear-gradient(140deg, color-mix(in oklab, #4263EB 12%, var(--surface)) 0%, var(--surface) 60%)" }}>
+          style={{ background: "var(--surface)" }}>
           <div className="rc-grid rc-g6" style={{ gap: 8 }}>
             {STAGES.map((st, i) => (
               <button key={st.id} onClick={() => setSel({ v: HV_GM, st: st.id })} className="rc-focus rc-card rc-click"
@@ -202,7 +202,7 @@ export default function Pipelines() {
           </Note>
         </Card>
         <Card title="Where pipeline entries come from" sub={"All " + s.pipeline.length + " sample entries, by source"}>
-          <BarList items={sources.map(x => ({ label: SOURCE_LABEL[x.src], value: x.n, display: String(x.n), color: x.src === "agent" ? "var(--teal, #16B8A6)" : "var(--accent)" }))} />
+          <BarList items={sources.map(x => ({ label: SOURCE_LABEL[x.src], value: x.n, display: String(x.n), color: x.src === "agent" ? "var(--teal)" : "var(--accent)" }))} />
           <div style={{ marginTop: 16, padding: "12px 13px", borderRadius: "var(--r-sm, 12px)", background: "var(--surface-2)", border: "1px solid var(--border)" }}>
             <Label style={{ fontSize: 8.5 }}>Agent suggestions</Label>
             <div style={{ fontSize: 12.5, color: "var(--body)", marginTop: 6, lineHeight: 1.5 }}>

@@ -260,7 +260,7 @@ export default function Discover() {
       </>}>
 
       {/* Search, role context and sort */}
-      <Card pad={20} style={{ background: "linear-gradient(135deg, color-mix(in oklab, #4263EB 12%, var(--surface)) 0%, var(--surface) 60%)" }}>
+      <Card pad={20} style={{ background: "var(--surface)" }}>
         <div className="rc-row rc-wrap" style={{ gap: 14, alignItems: "flex-end" }}>
           <div style={{ flex: "1 1 360px", minWidth: 0 }}>
             <Label>Search the marketplace</Label>

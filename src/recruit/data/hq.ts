@@ -17,7 +17,7 @@ export const HQ_TEAM = [
   { name: "John O'Farrell", role: "Founder", team: "Founder", initials: "JO", tint: "#9fb4ff", fictional: false, access: "Owner" },
   { name: "Clodagh Reilly", role: "Head of Marketplace Operations", team: "Marketplace Operations", initials: "CR", tint: "#7fe0d2", fictional: true, access: "Admin" },
   { name: "Owen Brady", role: "Employer Success Lead", team: "Employer Success", initials: "OB", tint: "#e6c78a", fictional: true, access: "Manager" },
-  { name: "Yasmin Haddad", role: "Talent Verification Lead", team: "Talent Verification", initials: "YH", tint: "#c8b4f0", fictional: true, access: "Manager" },
+  { name: "Yasmin Haddad", role: "Talent Verification Lead", team: "Talent Verification", initials: "YH", tint: "#8fd3ff", fictional: true, access: "Manager" },
   { name: "Fergal Nash", role: "Partnerships Lead", team: "Partnerships", initials: "FN", tint: "#a8e0c0", fictional: true, access: "Manager" },
   { name: "Leah Corcoran", role: "Growth Lead", team: "Growth", initials: "LC", tint: "#f0b8c8", fictional: true, access: "Manager" },
   { name: "Michael Tierney", role: "Finance Lead", team: "Finance", initials: "MT", tint: "#f2c59a", fictional: true, access: "Finance" },

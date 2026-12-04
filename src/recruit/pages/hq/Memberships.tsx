@@ -56,7 +56,7 @@ export default function Memberships() {
   }).sort((a, b) => (a.days ?? 999) - (b.days ?? 999)), [s]);
 
   const statusParts = [
-    { label: "Active", value: accounts - due30, color: "var(--teal, #16B8A6)" },
+    { label: "Active", value: accounts - due30, color: "var(--teal)" },
     { label: "Renewal due in 30 days", value: due30, color: "var(--warn)" },
     { label: "Pilots and trials", value: OUTSIDE.trials, color: "var(--accent)" },
     { label: "Lapsed, last 90 days", value: OUTSIDE.lapsed, color: "var(--bad)" },

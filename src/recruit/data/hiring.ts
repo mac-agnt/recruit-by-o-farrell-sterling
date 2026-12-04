@@ -110,7 +110,7 @@ export const EMPLOYER_THREADS: MessageThread[] = [
       { from: "me", text: "Of course. It is a scorecard of GOP against budget, guest score and head-of-department retention. I've attached the full scorecard.", when: "Fri 13 Nov" },
       { from: "them", text: "That's helpful. I'm weighing everything up this week and will come back to you before the 25th.", when: "Today 08:40" },
     ] },
-  { id: "t2", with: "Tomás Ryan", withRole: "Candidate, General Manager vacancy", initials: "TR", tint: "#c8b4f0", subject: "Second interview on Friday", unread: false, refs: ["c-tomas"],
+  { id: "t2", with: "Tomás Ryan", withRole: "Candidate, General Manager vacancy", initials: "TR", tint: "#8fd3ff", subject: "Second interview on Friday", unread: false, refs: ["c-tomas"],
     messages: [
       { from: "me", text: "Looking forward to Friday at 14:00. Parking is under the hotel; ask for me at reception.", when: "Yesterday" },
       { from: "them", text: "Perfect, see you then.", when: "Yesterday" },
@@ -123,7 +123,7 @@ export const EMPLOYER_THREADS: MessageThread[] = [
 
 export const CANDIDATE_THREADS: Record<string, MessageThread[]> = {
   "c-aoife": [
-    { id: "ct1", with: "Hugh Carberry", withRole: "General Manager, Larchfield Castle Estate", initials: "HC", tint: "#c8b4f0", subject: "Second interview", unread: true, refs: ["v-lc-dgm"],
+    { id: "ct1", with: "Hugh Carberry", withRole: "General Manager, Larchfield Castle Estate", initials: "HC", tint: "#8fd3ff", subject: "Second interview", unread: true, refs: ["v-lc-dgm"],
       messages: [{ from: "them", text: "Delighted to invite you back for a second conversation on Thursday 26 November at 10:00. We'll walk the estate together first.", when: "Today 07:55" }] },
     { id: "ct2", with: "Recruit Verification", withRole: "Verification team", initials: "RV", tint: "#7fe0d2", subject: "Opera PMS certificate", unread: false, refs: ["c-aoife"],
       messages: [{ from: "them", text: "We've received your Opera PMS certificate and asked the issuer to confirm it. You'll see it marked verified once they reply, usually within two working days.", when: "Yesterday" }] },

@@ -117,7 +117,7 @@ export default function Billing() {
                 <div style={{ marginTop: 6 }}>
                   <StackBar height={10} total={year.agency} parts={[
                     { label: "Success fees", value: year.fees, color: "var(--accent)" },
-                    { label: "Membership", value: HV_MEMBERSHIP.amount, color: "var(--teal, #16B8A6)" },
+                    { label: "Membership", value: HV_MEMBERSHIP.amount, color: "var(--teal)" },
                   ]} />
                 </div>
               </div>

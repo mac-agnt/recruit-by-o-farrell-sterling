@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { ROLES, ROLE_META, type Role } from "./nav";
 import { Icon } from "./icons";
+import { Avatar } from "./ui";
+import { PORTRAIT } from "./media";
 import { resetDemo, setPersona, setupScene, useRecruit } from "./store";
 import { CANDIDATE_BY_ID, DEMO_LABEL, PERSONAS } from "./data";
 
@@ -85,7 +87,7 @@ function PersonaPicker() {
             <button key={id} onClick={() => setPersona(id)} title={c.name + ", " + c.title} className="rc-focus"
               style={{ flex: 1, minWidth: 0, display: "flex", alignItems: "center", gap: 6, padding: "5px 6px", borderRadius: 10, cursor: "pointer",
                 border: "1px solid " + (on ? "var(--accent-line)" : "transparent"), background: on ? "var(--accent-faint)" : "none", color: on ? "var(--ink)" : "var(--dim)", transition: "background .2s, border-color .2s" }}>
-              <span style={{ width: 20, height: 20, borderRadius: 999, background: c.tint, color: "#0d1220", fontSize: 8.5, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}>{c.initials}</span>
+              <Avatar initials={c.initials} tint={c.tint} size={20} />
               <span style={{ fontSize: 11, fontWeight: on ? 600 : 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{c.name.split(" ")[0]}</span>
             </button>
           );
@@ -171,4 +173,7 @@ export function usePersona(v: any) {
 
 export function PersonaName({ v }: { v: any }) { return <>{usePersona(v).name}</>; }
 export function PersonaSub({ v }: { v: any }) { return <>{usePersona(v).sub}</>; }
-export function PersonaInitials({ v }: { v: any }) { return <>{usePersona(v).initials}</>; }
+export function PersonaInitials({ v }: { v: any }) {
+  const { initials } = usePersona(v);
+  return PORTRAIT[initials] ? <Avatar initials={initials} size={40} /> : <>{initials}</>;
+}

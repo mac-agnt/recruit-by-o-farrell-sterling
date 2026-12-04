@@ -7,9 +7,9 @@ import AppShell from "./views/AppShell";
    is worked out for you. */
 const config = {
   /** Abstract background behind the Dashboard's KPI band. Hidden in the light theme. */
-  dashboardBackdrop: "#4263EB",
+  dashboardBackdrop: "#d9d9d9",
   /** Show the Dashboard background at all. */
-  kpiBackdropOn: true,
+  kpiBackdropOn: false,
   /** Wash behind the Records hero (Files and Contacts) and the New record dialog.
       Leave as "" to use the current theme's own gradient. */
   recordsBackdrop: "",

@@ -15,7 +15,7 @@ export const PARTNERS: Partner[] = [
   { id: "pt-northgate", name: "Northgate Business School", short: "Northgate", initials: "NB", tint: "#e6c78a",
     kind: "Business and management", location: "Dublin", status: "Proposed partner", courses: 4, referrals: 1210, enrolments: 296, revenueShare: 0.1,
     note: "Finance, people leadership and customer experience for operators moving up or across." },
-  { id: "pt-leeside", name: "Leeside College of Hotel Management", short: "Leeside College", initials: "LC", tint: "#c8b4f0",
+  { id: "pt-leeside", name: "Leeside College of Hotel Management", short: "Leeside College", initials: "LC", tint: "#8fd3ff",
     kind: "Degrees and graduate pathways", location: "Cork", status: "Proposed partner", courses: 1, referrals: 2380, enrolments: 140, revenueShare: 0.08,
     note: "Graduate pipeline: final-year students build Recruit profiles before they graduate." },
   { id: "pt-skills", name: "Hospitality Skills Board", short: "Skills Board", initials: "SB", tint: "#a8e0c0",

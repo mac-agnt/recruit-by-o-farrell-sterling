@@ -150,7 +150,7 @@ export default function TalentOverview() {
         <Card title="Profile completeness" sub={num(completed) + " of " + num(registered) + " profiles (" + share(completed, registered) + ") are more than 80% complete"} action={<DemoTag />}>
           <BarList items={COMPLETENESS.map(b => ({
             label: b.label, value: b.value, display: num(b.value), sub: share(b.value, registered),
-            color: b.done ? "var(--teal, #16B8A6)" : "var(--warn)",
+            color: b.done ? "var(--teal)" : "var(--warn)",
           }))} />
           <div className="rc-row" style={{ gap: 10, marginTop: 16, padding: "11px 13px", borderRadius: "var(--r-sm, 12px)", background: "var(--surface-2)", border: "1px solid var(--border)" }}>
             <div className="rc-grow" style={{ fontSize: 12.5, color: "var(--body)", lineHeight: 1.45 }}>
@@ -172,7 +172,7 @@ export default function TalentOverview() {
           <BarList items={REGION_MIX.map(m => ({ label: m.label, value: m.value, display: m.value + "%", sub: num(Math.round((m.value / 100) * registered)) }))} />
         </Card>
         <Card title="Seniority" sub="Current level, from structured CVs">
-          <BarList color="var(--teal, #16B8A6)" items={SENIORITY_MIX.map(m => ({ label: m.label, value: m.value, display: m.value + "%", sub: num(Math.round((m.value / 100) * registered)) }))} />
+          <BarList color="var(--teal)" items={SENIORITY_MIX.map(m => ({ label: m.label, value: m.value, display: m.value + "%", sub: num(Math.round((m.value / 100) * registered)) }))} />
         </Card>
       </Grid>
 
@@ -194,7 +194,7 @@ export default function TalentOverview() {
             <Tile label="Introductions accepted" value={QUALITY.introAcceptance + "%"} sub="Candidates who agree to share details" />
             <Tile label="Candidate NPS" value={String(QUALITY.candidateNps)} sub="Last survey wave" />
             <Tile label="Hours to shortlist" value={String(MARKET.medianHoursToShortlist)} sub={"Down from " + hours[0] + " h in month 1"}>
-              <Sparkline values={hours} width={70} height={24} color="var(--teal, #16B8A6)" />
+              <Sparkline values={hours} width={70} height={24} color="var(--teal)" />
             </Tile>
           </div>
         </Card>

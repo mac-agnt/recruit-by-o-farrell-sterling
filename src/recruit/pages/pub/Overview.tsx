@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
-import { Avatar, Badge, Button, Card, Chip, DemoTag, Label, Page, Progress, Section, useInterval } from "../../ui";
+import { Avatar, Badge, Button, Card, Chip, DemoTag, Label, Progress, Section, useInterval } from "../../ui";
 import { BarList, Gauge, LineChart, RangeBar, Sparkline } from "../../charts";
 import { Icon } from "../../icons";
-import { ROLE_META, useNav } from "../../nav";
+import { useNav } from "../../nav";
 import { DEFAULT_CALC, useRecruit, vacancyById, type RecruitState } from "../../store";
 import { candidate, searchableCandidates } from "../../selectors";
 import { alignmentTone, matchScore } from "../../match";
@@ -10,6 +10,7 @@ import {
   CANDIDATES, CAREER_PATHS, COURSE_BY_ID, EMPLOYER_BY_ID, HQ_TEAM, INDEX_ACTIONS, MARKET, ORG, PARTNER_BY_ID, SALARY_HISTORY, SERIES, placementEconomics,
 } from "../../data";
 import { eur, eurK, num, pct } from "../../format";
+import Marketplace from "./Marketplace";
 
 /* Discover Recruit: the public front door. Every figure comes from the shared
    state or the fixtures, people are anonymised, and anything that reads as a
@@ -60,42 +61,20 @@ export default function Overview() {
   const city = ORG.location.split(",")[0];
 
   return (
-    <Page wide eyebrow="DISCOVER RECRUIT"
-      title={<span style={{ display: "block", fontSize: "clamp(32px, 3.6vw, 50px)", letterSpacing: "-1.8px", lineHeight: 1.06 }}>Your career is worth more than your CV.</span>}
-      sub="A new way to understand your value, discover opportunity and connect with the right people.">
+    <div className="rc-page wide">
+      <div className="rc-col" style={{ gap: 14 }}>
+      <Marketplace />
 
-      {/* Hero: the three ways in, next to a live preview built from real components */}
-      <Row>
-        <Cell basis={290} grow={1}>
-          <Card pad={18} style={{ flex: 1, display: "flex", flexDirection: "column" }}>
-            <div style={{ fontSize: 14, fontWeight: 600, letterSpacing: "-.2px" }}>Three ways in</div>
-            <div style={{ fontSize: 12.5, color: "var(--dim)", marginTop: 4, lineHeight: 1.5 }}>Connected experiences over one set of sample data. A change made in one shows up in the others.</div>
-            <div className="rc-col" style={{ gap: 10, marginTop: 16 }}>
-              <Entry primary icon="candidate" title="Explore as a candidate"
-                sub={"Market value, matches and career paths, seen as a " + ROLE_META.candidate.whoRole.toLowerCase() + "."}
-                onClick={() => nav.switchRole("candidate")} />
-              <Entry icon="employer" title="Explore as an employer"
-                sub={"Search verified talent and hire as " + ROLE_META.employer.blurb + "."}
-                onClick={() => nav.switchRole("employer")} />
-              <Entry icon="hq" title="Explore Recruit HQ"
-                sub="Run the marketplace: talent, employers, revenue and agents."
-                onClick={() => nav.switchRole("hq")} />
-            </div>
-            <div style={{ flex: 1, minHeight: 16 }} />
-            <div className="rc-row" style={{ gap: 11, paddingTop: 14, borderTop: "1px solid var(--border)", alignItems: "flex-start" }}>
-              <Avatar initials={founder.initials} tint={founder.tint} size={32} />
-              <div className="rc-grow" style={{ fontSize: 12, lineHeight: 1.55, color: "var(--dim)" }}>
-                Founded by <span style={{ color: "var(--ink)", fontWeight: 500 }}>{ORG.founder}</span> after {years.charAt(0).toLowerCase() + years.slice(1)}.
-                {" "}{ORG.legalName}, {city}, incorporated {ORG.incorporated}.
-              </div>
-            </div>
-          </Card>
-        </Cell>
-        {/* 580px keeps the two preview panes side by side whenever the cell sits beside the entry card */}
-        <Cell basis={580} grow={2}>
-          <HeroPreview reduce={reduce} />
-        </Cell>
-      </Row>
+      <Section title="Verified talent, seen from both sides" sub="One professional, their market value and the roles looking for them.">
+        <div style={{ display: "flex" }}><HeroPreview reduce={reduce} /></div>
+        <div className="rc-row" style={{ gap: 11, padding: "0 4px", alignItems: "center" }}>
+          <Avatar initials={founder.initials} tint={founder.tint} size={32} />
+          <div className="rc-grow" style={{ fontSize: 12.5, lineHeight: 1.55, color: "var(--dim)" }}>
+            Founded by <span style={{ color: "var(--ink)", fontWeight: 500 }}>{ORG.founder}</span> after {years.charAt(0).toLowerCase() + years.slice(1)}.
+            {" "}{ORG.legalName}, {city}, incorporated {ORG.incorporated}.
+          </div>
+        </div>
+      </Section>
 
       {/* The five propositions, each proven with a different piece of sample data */}
       <Section title="Five ideas behind Recruit" sub="Each one shown with anonymised sample data from this demo.">
@@ -117,7 +96,7 @@ export default function Overview() {
       <EmployerBand />
 
       {/* Close */}
-      <Card pad={28} style={{ marginTop: 6, background: "linear-gradient(115deg, color-mix(in oklab, #4263EB 12%, var(--surface)) 0%, var(--surface) 48%, color-mix(in oklab, #16B8A6 9%, var(--surface)) 100%)" }}>
+      <Card pad={28} style={{ marginTop: 6, background: "var(--surface)" }}>
         <div className="rc-row rc-wrap" style={{ gap: 22, alignItems: "flex-end" }}>
           <div style={{ flex: "1 1 420px", minWidth: 0 }}>
             <div style={{ fontSize: "clamp(24px, 2.5vw, 34px)", fontWeight: 500, letterSpacing: "-1.1px", lineHeight: 1.15, color: "var(--ink)", textWrap: "balance" as CSSProperties["textWrap"] }}>
@@ -138,31 +117,12 @@ export default function Overview() {
         The Recruit Index is evidence-based decision support. It is not a credit score or a judgement of a person's worth, and it never rejects anyone automatically.
         Salary ranges are estimates and marketplace figures are illustrative future-state data.
       </div>
-    </Page>
+      </div>
+    </div>
   );
 }
 
 /* ── hero ───────────────────────────────────────────────────────────────── */
-
-function Entry({ icon, title, sub, primary, onClick }: { icon: string; title: string; sub: string; primary?: boolean; onClick: () => void }) {
-  return (
-    <button onClick={onClick} className="rc-card rc-click rc-focus"
-      style={{ display: "flex", alignItems: "center", gap: 13, width: "100%", textAlign: "left", padding: "13px 14px", borderRadius: 16, cursor: "pointer", color: "inherit",
-        background: primary ? "linear-gradient(120deg, color-mix(in oklab, #4263EB 22%, var(--surface-2)) 0%, var(--surface-2) 75%)" : "var(--surface-2)",
-        border: "1px solid " + (primary ? "var(--accent-line)" : "var(--border)") }}>
-      <span style={{ width: 38, height: 38, borderRadius: 12, flex: "none", display: "flex", alignItems: "center", justifyContent: "center",
-        background: primary ? "var(--accent-fill, var(--accent))" : "var(--surface)", color: primary ? "var(--on-accent)" : "var(--accent)",
-        border: primary ? "1px solid transparent" : "1px solid var(--border)", boxShadow: primary ? "var(--accent-glow, none)" : "none" }}>
-        <Icon name={icon} size={17} />
-      </span>
-      <span style={{ flex: 1, minWidth: 0 }}>
-        <span style={{ display: "block", fontSize: 13.5, fontWeight: 600, color: "var(--ink)" }}>{title}</span>
-        <span style={{ display: "block", fontSize: 11.5, color: "var(--dim)", marginTop: 3, lineHeight: 1.45 }}>{sub}</span>
-      </span>
-      <Icon name="arrowRight" size={15} style={{ color: primary ? "var(--accent)" : "var(--faint)" }} />
-    </button>
-  );
-}
 
 function HeroPreview({ reduce }: { reduce: boolean }) {
   const s = useRecruit();
@@ -182,7 +142,7 @@ function HeroPreview({ reduce }: { reduce: boolean }) {
 
   return (
     <Card pad={0} style={{ flex: 1, overflow: "hidden",
-      background: "linear-gradient(150deg, color-mix(in oklab, #4263EB 16%, var(--surface)) 0%, var(--surface) 44%, color-mix(in oklab, #16B8A6 8%, var(--surface)) 100%)" }}>
+      background: "var(--surface)" }}>
       <div className="rc-row rc-wrap" style={{ gap: 10, padding: "15px 18px 13px" }}>
         <span className="rc-row" style={{ gap: 9, fontSize: 13, fontWeight: 600, color: "var(--ink)" }}><LiveDot reduce={reduce} />Live product preview</span>
         <span style={{ fontSize: 12, color: "var(--dim)" }}>One professional, seen from both sides</span>
@@ -354,10 +314,10 @@ function MoreThanCv() {
         </div>
       </div>
       <div style={{ marginTop: 18 }}>
-        <BarList max={100} items={paths.map(p => ({ label: p.title, value: p.alignment, display: p.alignment + "%", color: p.adjacent ? "var(--accent)" : "var(--teal, #16B8A6)" }))} />
+        <BarList max={100} items={paths.map(p => ({ label: p.title, value: p.alignment, display: p.alignment + "%", color: p.adjacent ? "var(--accent)" : "var(--teal)" }))} />
       </div>
       <div className="rc-row rc-wrap" style={{ gap: 16, marginTop: 12, fontSize: 11.5, color: "var(--dim)" }}>
-        <LegendDot color="var(--teal, #16B8A6)" label="Same sector" />
+        <LegendDot color="var(--teal)" label="Same sector" />
         <LegendDot color="var(--accent)" label="Another industry" />
         <span style={{ marginLeft: "auto", color: "var(--faint)" }}>Transferable-skills alignment</span>
       </div>
@@ -382,7 +342,7 @@ function MarketValueIdea() {
       <LineChart height={150} labels={hist.map(h => h.year)} yFormat={v => eurK(v)} yMin={20000} yMax={140000} style={{ marginTop: 14 }}
         series={[
           { name: "Salary", values: hist.map(h => h.salary), color: "var(--accent)", area: true },
-          { name: "Market benchmark", values: hist.map(h => h.market), color: "var(--teal, #16B8A6)", dashed: true },
+          { name: "Market benchmark", values: hist.map(h => h.market), color: "var(--teal)", dashed: true },
         ]} />
     </Card>
   );
@@ -401,7 +361,7 @@ function TalentIdea() {
           </div>
           <div style={{ fontSize: 12, color: "var(--dim)", marginTop: 7 }}>median time to a shortlist</div>
         </div>
-        <div style={{ marginLeft: "auto" }}><Sparkline values={hours} width={124} height={46} color="var(--teal, #16B8A6)" /></div>
+        <div style={{ marginLeft: "auto" }}><Sparkline values={hours} width={124} height={46} color="var(--teal)" /></div>
       </div>
       <Foot>Down from {hours[0]}h at the start of the scenario year, across {num(MARKET.discoverableCandidates)} discoverable professionals.</Foot>
     </Card>
@@ -413,7 +373,7 @@ function CostIdea() {
   const rate = standardRate(s);
   const econ = placementEconomics(MARKET.placementsThisMonth, MARKET.avgPlacementSalary, MARKET.agencyBenchmarkRate, rate);
   return (
-    <Card pad={20} style={{ flex: 1, display: "flex", flexDirection: "column", background: "linear-gradient(160deg, color-mix(in oklab, #16B8A6 10%, var(--surface)) 0%, var(--surface) 62%)" }}>
+    <Card pad={20} style={{ flex: 1, display: "flex", flexDirection: "column", background: "var(--surface)" }}>
       <IdeaHead icon="euro" title="Recruitment should cost less" tag={<DemoTag />}
         body={"A proposed " + pct(rate) + " success fee, against the 15 to 35% agencies typically charge."} />
       <FeeScale rate={rate} />
@@ -501,7 +461,7 @@ function ScaleStrip() {
           <div key={it.label} style={{ padding: "2px 14px", borderLeft: "1px solid var(--border)", minWidth: 0 }}>
             <div className="rc-ellipsis" style={{ fontSize: 11.5, color: "var(--dim)" }}>{it.label}</div>
             <div style={{ fontSize: 25, fontWeight: 600, letterSpacing: "-.9px", marginTop: 8, lineHeight: 1, color: "var(--ink)", fontVariantNumeric: "tabular-nums" }}>{it.value}</div>
-            <div style={{ marginTop: 10 }}><Sparkline values={it.series} width={112} height={26} color={it.teal ? "var(--teal, #16B8A6)" : "var(--accent)"} /></div>
+            <div style={{ marginTop: 10 }}><Sparkline values={it.series} width={112} height={26} color={it.teal ? "var(--teal)" : "var(--accent)"} /></div>
             <div className="rc-ellipsis" style={{ fontSize: 11, color: "var(--faint)", marginTop: 6 }}>{it.note}</div>
           </div>
         ))}
@@ -518,7 +478,7 @@ function EmployerBand() {
   const agency = salary * MARKET.agencyBenchmarkRate;
   const ours = salary * rate;
   return (
-    <Card pad={0} style={{ overflow: "hidden", background: "linear-gradient(120deg, color-mix(in oklab, #16B8A6 11%, var(--surface)) 0%, var(--surface) 55%, color-mix(in oklab, #4263EB 9%, var(--surface)) 100%)" }}>
+    <Card pad={0} style={{ overflow: "hidden", background: "var(--surface)" }}>
       <div style={{ display: "flex", flexWrap: "wrap" }}>
         <div style={{ flex: "3 1 340px", minWidth: 0, padding: 26, display: "flex", flexDirection: "column" }}>
           <div className="rc-row" style={{ gap: 7, fontSize: 12, fontWeight: 500, color: "var(--teal, var(--ok))" }}><Icon name="employer" size={14} />For employers</div>

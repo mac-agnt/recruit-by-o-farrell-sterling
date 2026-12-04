@@ -40,7 +40,7 @@ function cellFor(row: Row, g: IndustryGroup): Cell {
 }
 
 const band = (v: number) => (v >= 80 ? { label: "Strong", mix: 36 } : v >= 65 ? { label: "Good", mix: 20 } : v > 0 ? { label: "Some", mix: 8 } : { label: "Not used", mix: 0 });
-const fill = (mix: number) => (mix ? "color-mix(in oklab, var(--teal, #16B8A6) " + mix + "%, var(--surface-2))" : "var(--surface-faint)");
+const fill = (mix: number) => (mix ? "color-mix(in oklab, var(--teal) " + mix + "%, var(--surface-2))" : "var(--surface-faint)");
 
 function SkillsView() {
   const s = useRecruit();

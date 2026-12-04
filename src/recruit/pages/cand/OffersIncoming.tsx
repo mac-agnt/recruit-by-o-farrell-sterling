@@ -100,7 +100,7 @@ function OfferCard({ o, c }: { o: Offer; c: Candidate }) {
 
   return (
     <Card pad={0} tone={o.status === "accepted" ? "ok" : undefined} style={{ opacity: live || o.status === "accepted" ? 1 : 0.72 }}>
-      <div style={{ padding: "20px 22px 18px", background: live ? "linear-gradient(150deg, color-mix(in oklab, #4263EB 12%, var(--surface)) 0%, var(--surface) 62%)" : undefined, borderRadius: "var(--card-r, 18px) var(--card-r, 18px) 0 0" }}>
+      <div style={{ padding: "20px 22px 18px", background: live ? "var(--surface)" : undefined, borderRadius: "var(--card-r, 18px) var(--card-r, 18px) 0 0" }}>
         <div className="rc-row" style={{ alignItems: "flex-start", gap: 12 }}>
           <Avatar initials={emp?.initials || "?"} tint={emp?.tint} size={42} square />
           <div className="rc-grow">
@@ -181,7 +181,7 @@ function NoOffers({ c }: { c: Candidate }) {
         <Button variant="primary" icon="jobs" onClick={() => nav.go("cand.jobs", "recommended")}>Recommended roles</Button>
       </>}>
 
-      <Card style={{ background: "linear-gradient(150deg, color-mix(in oklab, #4263EB 12%, var(--surface)) 0%, var(--surface) 60%)" }}>
+      <Card style={{ background: "var(--surface)" }}>
         <Empty icon="offers" title="Offers land here, on your terms"
           body="When an employer sends you an offer, it appears here with the full package and its history. You decide whether to accept, negotiate or decline." />
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 10, marginTop: 4 }}>

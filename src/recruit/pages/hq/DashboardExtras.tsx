@@ -55,7 +55,7 @@ function Marketplace() {
   return (
     <Section title="The marketplace at scale" sub="Illustrative future-state scenario, scenario year 2. Not actual results." action={<DemoTag>Illustrative future state</DemoTag>}>
       <Grid cols="rc-g-1-2">
-        <Card pad={22} style={{ background: "linear-gradient(150deg, color-mix(in oklab, #16B8A6 12%, var(--surface)) 0%, var(--surface) 60%)" }}>
+        <Card pad={22} style={{ background: "var(--surface)" }}>
           <div className="rc-row" style={{ gap: 8 }}>
             <Label style={{ flex: 1 }}>Talent network target</Label>
             {MARKET.registeredProfessionals >= target && <Badge tone="teal" icon="check">Target passed</Badge>}
@@ -100,7 +100,7 @@ function Marketplace() {
       </Grid>
       <Grid cols="rc-g2">
         <Card title="Placements per month" sub={"48 this month, up from " + SERIES.placements[0] + " in " + MONTHS[0]}>
-          <BarChart height={200} yFormat={v => String(Math.round(v))} color="var(--teal, #16B8A6)" data={MONTHS.map((m, i) => ({ label: m, value: SERIES.placements[i] }))} />
+          <BarChart height={200} yFormat={v => String(Math.round(v))} color="var(--teal)" data={MONTHS.map((m, i) => ({ label: m, value: SERIES.placements[i] }))} />
         </Card>
         <Card title="Median hours to shortlist" sub={"From " + SERIES.hoursToShortlist[0] + "h to " + MARKET.medianHoursToShortlist + "h as matching learns the market"}>
           <LineChart height={200} labels={MONTHS} yFormat={v => v.toFixed(0) + "h"} yMin={0}
@@ -222,7 +222,7 @@ function Commercial() {
         </Card>
         <Card title="Success fees" sub={rl(stdRate) + " of salary on each hire. " + eur(fees[LAST]) + " this month."}
           action={<Button size="sm" variant="ghost" iconRight="arrowRight" onClick={() => nav.go("hq.revenue", "commissions")}>Detail</Button>}>
-          <BarChart height={190} yFormat={v => eurK(v)} color="var(--teal, #16B8A6)" data={MONTHS.map((m, i) => ({ label: m, value: fees[i] }))} />
+          <BarChart height={190} yFormat={v => eurK(v)} color="var(--teal)" data={MONTHS.map((m, i) => ({ label: m, value: fees[i] }))} />
           <div style={{ fontSize: 11.5, color: "var(--faint)", marginTop: 8 }}>{SCENARIO_CAPTION}. {num(MARKET.placementsThisMonth)} placements x {eur(MARKET.avgPlacementSalary)} x {rl(stdRate)} this month.</div>
         </Card>
         <Card title="Placement economics this month" sub="Explicit assumptions, not measured results">
@@ -233,7 +233,7 @@ function Commercial() {
           <div style={{ marginTop: 16 }}>
             <BarList max={econ.agencyFees} items={[
               { label: "Agency at " + pct(econ.agencyRate), value: econ.agencyFees, display: eur(econ.agencyFees), color: "var(--warn)" },
-              { label: "Recruit at " + rl(econ.recruitRate), value: econ.recruitFees, display: eur(econ.recruitFees), color: "var(--teal, #16B8A6)" },
+              { label: "Recruit at " + rl(econ.recruitRate), value: econ.recruitFees, display: eur(econ.recruitFees), color: "var(--teal)" },
             ]} />
           </div>
           <div style={{ fontSize: 11.5, color: "var(--faint)", marginTop: 12 }}>{num(econ.placements)} placements x {eur(econ.avgSalary)} average salary.</div>
@@ -256,7 +256,7 @@ function Commercial() {
             <span>{pct(ex.recruitFee / ex.agencyFee)} of the agency fee</span>
           </div>
           <div style={{ position: "relative", height: 12, borderRadius: 999, background: "color-mix(in oklab, var(--warn) 55%, transparent)", marginTop: 8, overflow: "hidden" }}>
-            <div style={{ width: (ex.recruitFee / ex.agencyFee) * 100 + "%", height: "100%", borderRadius: 999, background: "var(--teal, #16B8A6)", transition: "width .5s var(--ease)" }} />
+            <div style={{ width: (ex.recruitFee / ex.agencyFee) * 100 + "%", height: "100%", borderRadius: 999, background: "var(--teal)", transition: "width .5s var(--ease)" }} />
           </div>
         </div>
         <div style={{ fontSize: 11.5, color: "var(--faint)", marginTop: 12 }}>Illustrative. Salary of {eur(DEFAULT_CALC.salary)}, a 25% agency benchmark, an 8% Recruit fee and the {eur(DEFAULT_CALC.membership)} Professional membership.</div>

@@ -211,7 +211,7 @@ export default class PulseLogic extends DCLogic {
   /* Several shortest-path searches run at once, each with its own hue. The
      settling order and parent tree are solved up front; the animation only
      reveals them, so every spark follows a route the graph really has. */
-  QUERY_HUES(){ return ["#7b93ff", "#2dd4bf", "#c8b4f0", "#f0a33e", "#f07a9d", "#7fd0f0"]; }
+  QUERY_HUES(){ return ["#7b93ff", "#2dd4bf", "#8fd3ff", "#f0a33e", "#f07a9d", "#7fd0f0"]; }
 
   /* Keyword search: match the query against cluster names, then trace a real
      path between two matches (or around one, if only a single cluster hits)
@@ -4443,8 +4443,8 @@ export default class PulseLogic extends DCLogic {
         {name:"Manager", grants:"records in their team, approvals in their team", scope:"team", users:"4"},
         {name:"Finance", grants:"invoices, commissions, forecasts", scope:"all", users:"1"}
       ],
-      team: ({hq:[{i:"CR",bg:"#7fe0d2"},{i:"OB",bg:"#e6c78a"},{i:"YH",bg:"#c8b4f0"}],
-        employer:[{i:"CH",bg:"#7fe0d2"},{i:"DF",bg:"#e6c78a"},{i:"IM",bg:"#c8b4f0"}],
+      team: ({hq:[{i:"CR",bg:"#7fe0d2"},{i:"OB",bg:"#e6c78a"},{i:"YH",bg:"#8fd3ff"}],
+        employer:[{i:"CH",bg:"#7fe0d2"},{i:"DF",bg:"#e6c78a"},{i:"IM",bg:"#8fd3ff"}],
         candidate:[], public:[]})[role],
       paletteOpen: st.paletteOpen, showNotifs: st.showNotifs, query: st.query, draft: st.draft,
       noResults: results.length === 0,

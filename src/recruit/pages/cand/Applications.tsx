@@ -288,7 +288,7 @@ function ProcessCard({ vacancyId, badge, meta, steps, current, step, note, actio
             const state = stopped ? "todo" : i < current ? "done" : i === current ? "now" : "todo";
             return (
               <div key={label}>
-                <div style={{ height: 6, borderRadius: 999, background: state === "todo" ? "var(--track)" : state === "done" ? "var(--teal, #16B8A6)" : "linear-gradient(90deg, #4263EB, var(--teal, #16B8A6))",
+                <div style={{ height: 6, borderRadius: 999, background: state === "todo" ? "var(--track)" : state === "done" ? "var(--teal)" : "linear-gradient(90deg, var(--accent), var(--teal))",
                   boxShadow: state === "now" ? "0 0 12px var(--accent-soft)" : "none" }} />
                 <div className="rc-row" style={{ gap: 5, marginTop: 7, fontSize: 11.5, color: state === "todo" ? "var(--faint)" : "var(--ink)", fontWeight: state === "now" ? 600 : 400 }}>
                   {state === "done" && <Icon name="check" size={11} stroke={2.6} style={{ color: "var(--teal, var(--ok))" }} />}

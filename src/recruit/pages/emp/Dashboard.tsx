@@ -68,7 +68,7 @@ export default function EmployerDashboard() {
   const findTalent = (vacancyId?: string) => { if (vacancyId) setActiveVacancy(vacancyId); nav.go("emp.talent", "discover"); };
 
   return (
-    <Page wide eyebrow={(emp?.name || "Employer").toUpperCase()}
+    <Page wide eyebrow={emp?.name || "Employer"}
       title="Your next great hire may already be here."
       sub={<>{greeting()}, Rachel. {plural(st.open, "role")} open, {num(st.matched)} potentially relevant professionals across them in the simulated marketplace, and {plural(st.offers.length, "offer")} in progress.</>}
       actions={<>
@@ -77,7 +77,7 @@ export default function EmployerDashboard() {
       </>}>
 
       {/* Executive ledger */}
-      <Card pad={0} style={{ overflow: "hidden", background: "linear-gradient(120deg, color-mix(in oklab, #4263EB 13%, var(--surface)) 0%, var(--surface) 55%)" }}>
+      <Card pad={0} style={{ overflow: "hidden", background: "var(--surface)" }}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(165px, 1fr))", marginLeft: -1 }}>
           <Kpi icon="vacancies" label="Open positions" value={num(st.open)} sub={newest ? "Newest: " + newest.title + ", " + newest.postedDays + " days" : "No open roles"} onClick={() => nav.go("emp.vacancies", "active")} />
           <Kpi icon="users" label="Matched professionals" value={num(st.matched)} sub="Potentially relevant, simulated" onClick={() => findTalent()} accent />

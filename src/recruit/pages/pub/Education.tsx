@@ -29,7 +29,7 @@ export default function Education() {
   const enrolledToday = s.enrolments.filter(e => e.courseId === FEATURED && e.date === "Today").length;
 
   return (
-    <Page wide eyebrow="EDUCATION PARTNERS" title="Learning that employers can see."
+    <Page wide image="classroom" eyebrow="EDUCATION PARTNERS" title="Learning that employers can see."
       sub="Partners offer courses, recognised credentials and member discounts. A completed credential becomes verified evidence on a professional's profile."
       actions={<Button icon="hq" onClick={() => nav.go("hq.learning", "institutions")}>See partners in Recruit HQ</Button>}>
 
@@ -52,7 +52,7 @@ export default function Education() {
 
       {/* Featured course */}
       {course && partner && (
-        <Card pad={0} style={{ overflow: "hidden", background: "linear-gradient(150deg, color-mix(in oklab, #4263EB 13%, var(--surface)) 0%, var(--surface) 50%, color-mix(in oklab, #16B8A6 9%, var(--surface)) 100%)" }}>
+        <Card pad={0} style={{ overflow: "hidden", background: "var(--surface)" }}>
           <div style={{ display: "flex", flexWrap: "wrap" }}>
             <div style={{ flex: "3 1 420px", minWidth: 0, padding: 24 }}>
               <div className="rc-row rc-wrap" style={{ gap: 8 }}>

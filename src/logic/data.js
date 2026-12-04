@@ -103,7 +103,7 @@ const CONTACTS = HQ_TEAM.map(p => [p.name, p.role, staffEmail(p.name), "O'Farrel
   }))
   .concat([
     ["Partnerships office", "Concept partner, nothing signed", "partners@liffey.example", "Liffey Institute", "partner", "#9fb4ff", "pt-liffey"],
-    ["Admissions office", "Proposed partner, nothing signed", "admissions@leeside.example", "Leeside College", "partner", "#c8b4f0", "pt-leeside"]
+    ["Admissions office", "Proposed partner, nothing signed", "admissions@leeside.example", "Leeside College", "partner", "#8fd3ff", "pt-leeside"]
   ])
   .concat(CONSENTED.map(id => {
     const c = CANDIDATE_BY_ID[id];
@@ -268,7 +268,7 @@ const INT_GLYPH = {
   "Analytics":"M4.5 19.5V13 M9.7 19.5V7.5 M14.9 19.5v-8 M20 19.5V5",
   "LinkedIn":"M20.5 15.5a2 2 0 0 1-2 2H8l-4.5 3.5V5.5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v10Z M8 9h8 M8 12.5h5"
 };
-const INT_TINTS = ["#9fb4ff","#7fe0d2","#e6c78a","#f2c59a","#c8b4f0","#a8e0c0","#9fd6f0","#f0b8c8"];
+const INT_TINTS = ["#9fb4ff","#7fe0d2","#e6c78a","#f2c59a","#8fd3ff","#a8e0c0","#9fd6f0","#f0b8c8"];
 const INT_USAGE = {
   "CV intake and parsing": [agentById("profile").runsToday + " CVs structured today (simulated)", "Runs on prepared demo data", ["Read"]],
   "Educational credential verification": ["71 issuer requests simulated today", "No institution connected", ["Read"]],
@@ -423,7 +423,7 @@ const ADMIN_CARDS = [
      ["Verification older than 5 days","Verification Agent", true],["Membership renewal in 30 days","Ops Watchdog", true],
      ["Introduction unanswered for 48 hours","Ops Watchdog", false],["Email delivery","Planned integration"],
      ["Quiet hours","19:00 to 07:00"],["Founder briefing","07:00 on weekdays"]]},
-  {id:"wf", group:"TEAM", title:"Workflow controls", icon:"flow", tint:"#c8b4f0",
+  {id:"wf", group:"TEAM", title:"Workflow controls", icon:"flow", tint:"#8fd3ff",
    blurb:"The guardrails, not the builder. Building workflows happens in Work.",
    tags:["Team leads","Retry twice"], listLabel:"WHAT YOU CONTROL HERE",
    rows:[["Who can create workflows","Team leads"],["Maximum autonomy","Proposes, never sends", true],
@@ -465,7 +465,7 @@ const ADMIN_CARDS = [
    blurb:"Nothing in this demo is connected to a live system. Each connection is Planned, a Demo simulation or Not connected.",
    tags:[INTEGRATIONS.filter(i => i.status === "Planned").length + " planned", INTEGRATIONS.filter(i => i.status === "Demo simulation").length + " simulated"],
    badge:"None live", badgeKind:"", listLabel:"CONNECTIONS", rows:[]},
-  {id:"sources", group:"INTEGRATIONS", title:"Data sources", icon:"data", tint:"#c8b4f0",
+  {id:"sources", group:"INTEGRATIONS", title:"Data sources", icon:"data", tint:"#8fd3ff",
    blurb:"Where every number in Recruit HQ comes from.", listLabel:"SOURCES",
    rows:[["Marketplace figures","Illustrative scenario","note","O'Farrell Sterling was incorporated in June 2026 and Recruit is not yet operating."],
      ["CV analysis","Prepared demo data","note","No document leaves the browser."],["Salary benchmarks","Illustrative ranges"],
@@ -481,7 +481,7 @@ const ADMIN_CARDS = [
    badge: PRIVACY_REQUESTS.filter(r => r.status !== "Completed").length + " requests open", badgeKind:"warn",
    listLabel:"RULES",
    rows: GOVERNANCE.map(g => g.locked ? [g.label, "Always on", "locked", g.note] : [g.label, g.note, "gov:" + g.id])},
-  {id:"audit", group:"GOVERNANCE", title:"Audit log", icon:"audit", tint:"#c8b4f0",
+  {id:"audit", group:"GOVERNANCE", title:"Audit log", icon:"audit", tint:"#8fd3ff",
    blurb:"A locked history of who did what. Searchable, exportable, never editable.",
    tags:["Append-only"], heroLabel:"FULL HISTORY", heroAction:"Open activity",
    heroText:"Every hiring, profile and financial event, from the portals and the agents, is in Activity with the person or agent behind it.",
@@ -515,7 +515,7 @@ const ADMIN_GROUPS = [
 ];
 
 /* ---- activity: three streams ---- */
-const SRC_TINT = {Recruit:"var(--accent)", Agent:"#c8b4f0", Employer:"#7fe0d2", Candidate:"#9fb4ff", Partner:"#e6c78a"};
+const SRC_TINT = {Recruit:"var(--accent)", Agent:"#8fd3ff", Employer:"#7fe0d2", Candidate:"#9fb4ff", Partner:"#e6c78a"};
 const SRC_ABBR = {Recruit:"RC", Agent:"AI", Employer:"EM", Candidate:"CA", Partner:"PT"};
 
 /* The live ticker. These are the repeatable, anonymous events of a busy
@@ -1004,7 +1004,7 @@ const ASPECT_DEFS = [
      ["Membership revenue", eur(MEMBERSHIP_ANNUAL), growth(MRR), "up", "simulated, annualised", bars9(MRR)],
      ["Education revenue", eur(EDU[11]), growth(EDU), "up", "partner shares, this month", bars9(EDU)],
      ["Saving vs agency fees", eur(ECON.saving), growth(PLC), "up", "this month, illustrative", bars9(PLC)]]},
-  {id:"quality", label:"Quality", color:"#c8b4f0", owner:"YASMIN HADDAD",
+  {id:"quality", label:"Quality", color:"#8fd3ff", owner:"YASMIN HADDAD",
    description:"Speed and accuracy of matching and verification against Recruit's targets.",
    kind:"dots", target:6, targetLabel:"Target: a shortlist inside 6 hours", chartTitle:"Median hours to shortlist", chartUnit:"HOURS",
    chart:MONTHS.map((m, i) => [m, HRS[i], HRS[i] + "h"]),
@@ -1254,7 +1254,7 @@ const CLUSTERS = [
   ["Candidates",     "#7b93ff", 0.00, 0.62, 58],
   ["Employers",      "#2dd4bf", 0.90, 0.70, 44],
   ["Vacancies",      "#f0a33e", 1.75, 0.66, 46],
-  ["Skills",         "#c8b4f0", 2.55, 0.72, 52],
+  ["Skills",         "#8fd3ff", 2.55, 0.72, 52],
   ["Qualifications", "#7fd0f0", 3.35, 0.60, 38],
   ["Placements",     "#f07a9d", 4.15, 0.70, 34],
   ["Courses",        "#a8e0c0", 4.95, 0.64, 30],

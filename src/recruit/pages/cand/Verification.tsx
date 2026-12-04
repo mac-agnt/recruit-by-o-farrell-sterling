@@ -33,7 +33,7 @@ export default function Verification() {
     || (filter === "verified" && (i.state === "verified" || i.state === "evidence")));
   const recent = s.activity.filter(e => e.refs.includes(c.id) && e.category === "profiles" && /verif|evidence|remind|reference|certificate|cv|correction|sent for/i.test(e.title)).slice(0, 5);
   const parts = [
-    { label: "Verified", value: n("verified"), color: "var(--teal, #16B8A6)" },
+    { label: "Verified", value: n("verified"), color: "var(--teal)" },
     { label: "Evidence added", value: n("evidence"), color: "var(--accent)" },
     { label: "Pending", value: n("pending"), color: "var(--warn)" },
     { label: "Self-reported", value: n("self"), color: "var(--neutral)" },
@@ -48,7 +48,7 @@ export default function Verification() {
       </>}>
 
       <Grid cols="rc-g-3-2">
-        <Card pad={22} style={{ background: "linear-gradient(140deg, color-mix(in oklab, #16B8A6 12%, var(--surface)) 0%, var(--surface) 55%)" }}>
+        <Card pad={22} style={{ background: "var(--surface)" }}>
           <div className="rc-row rc-wrap" style={{ gap: 28, alignItems: "flex-start" }}>
             <div style={{ minWidth: 180 }}>
               <Label>Verification progress</Label>
@@ -90,7 +90,7 @@ export default function Verification() {
             <span style={{ fontSize: 12.5, color: "var(--dim)" }}>Recruit Index out of 1,000</span>
           </div>
           <div className="rc-col" style={{ gap: 9, marginTop: 14 }}>
-            <PointsLine color="var(--teal, #16B8A6)" label="Added from your evidence" value={"+" + pts("done")} />
+            <PointsLine color="var(--teal)" label="Added from your evidence" value={"+" + pts("done")} />
             <PointsLine color="var(--warn)" label="Waiting on confirmation" value={String(pts("pending"))} />
             <PointsLine color="var(--accent)" label="Still available" value={String(pts(undefined))} />
           </div>
@@ -132,7 +132,7 @@ export default function Verification() {
           </Card>
           <Card title="Recent verification activity">
             {recent.map(e => (
-              <ListRow key={e.id} dot={e.status === "awaiting" ? "var(--warn)" : "var(--teal, #16B8A6)"} title={e.title} sub={personalise(e.detail, c.name)} meta={e.when} />
+              <ListRow key={e.id} dot={e.status === "awaiting" ? "var(--warn)" : "var(--teal)"} title={e.title} sub={personalise(e.detail, c.name)} meta={e.when} />
             ))}
             {!recent.length && <div style={{ fontSize: 12.5, color: "var(--dim)", lineHeight: 1.5 }}>No verification activity yet. Evidence you send and replies from issuers show here.</div>}
           </Card>

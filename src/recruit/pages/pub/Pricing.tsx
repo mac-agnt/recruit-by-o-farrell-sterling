@@ -38,7 +38,7 @@ export default function Pricing() {
   const assumed = s.tiers.filter(t => !t.confirmed);
 
   return (
-    <Page wide eyebrow="MEMBERSHIP AND PRICING" title="Annual membership. A fairer success fee."
+    <Page wide image="atrium" eyebrow="MEMBERSHIP AND PRICING" title="Annual membership. A fairer success fee."
       sub="Employers pay an annual membership by company size, and a success fee only when a hire starts. This is a proposed model, not final contractual pricing."
       actions={<Button variant="primary" icon="costs" onClick={() => nav.go("emp.costs", "membership")}>Employer membership</Button>}>
 
@@ -72,13 +72,13 @@ export default function Pricing() {
               <CompareRow label={"Recruit at " + pct(rate) + ", plus membership"} value={eur(recruitTotal)}>
                 <StackBar height={12} total={scaleMax} parts={[
                   { label: "Success fees", value: feeTotal, color: "var(--accent)" },
-                  { label: tier.label + " membership", value: tier.price, color: "var(--teal, #16B8A6)" },
+                  { label: tier.label + " membership", value: tier.price, color: "var(--teal)" },
                 ]} />
               </CompareRow>
               <div className="rc-row rc-wrap" style={{ gap: 16, marginTop: 10, fontSize: 11.5, color: "var(--dim)" }}>
                 <Key color="color-mix(in oklab, var(--warn) 75%, transparent)" label="Agency fee" />
                 <Key color="var(--accent)" label="Recruit success fee" />
-                <Key color="var(--teal, #16B8A6)" label={tier.label + " membership, " + eur(tier.price) + " a year"} />
+                <Key color="var(--teal)" label={tier.label + " membership, " + eur(tier.price) + " a year"} />
               </div>
             </div>
             <div className="rc-row rc-wrap" style={{ gap: 20, marginTop: 20, paddingTop: 16, borderTop: "1px solid var(--border)", alignItems: "flex-end" }}>
@@ -194,7 +194,7 @@ function TierCard({ t, active, onPick }: { t: Tier; active: boolean; onPick: () 
   return (
     <button onClick={onPick} className="rc-card rc-click rc-focus" aria-pressed={active}
       style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", textAlign: "left", padding: 18, borderRadius: "var(--card-r, 18px)", cursor: "pointer", color: "inherit",
-        background: active ? "linear-gradient(165deg, color-mix(in oklab, #4263EB 20%, var(--surface-2)) 0%, var(--surface-2) 70%)" : "var(--surface-2)",
+        background: active ? "var(--surface-2)" : "var(--surface-2)",
         border: "1px solid " + (active ? "var(--accent-line)" : "var(--border)"), boxShadow: active ? "0 0 0 1px var(--accent-line), 0 14px 34px rgba(0,0,0,.14)" : "none" }}>
       <div style={{ height: 22, marginBottom: 8 }}>
         {active ? <Badge tone="accent" icon="check">Your size</Badge> : <span style={{ fontFamily: "var(--mono)", fontSize: 9.5, letterSpacing: ".12em", color: "var(--faint)", lineHeight: "22px" }}>TIER {t.id}</span>}

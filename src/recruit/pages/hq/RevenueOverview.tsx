@@ -101,7 +101,7 @@ export default function RevenueOverview() {
           <div style={{ marginTop: 18 }}>
             <BarList max={econ.agencyFees} items={[
               { label: "Agency fees at " + pct(econ.agencyRate), value: econ.agencyFees, display: eur(econ.agencyFees), color: "var(--warn)" },
-              { label: "Recruit success fees at " + ratePct, value: econ.recruitFees, display: eur(econ.recruitFees), color: "var(--teal, #16B8A6)" },
+              { label: "Recruit success fees at " + ratePct, value: econ.recruitFees, display: eur(econ.recruitFees), color: "var(--teal)" },
             ]} />
           </div>
           <div className="rc-row" style={{ marginTop: 16, gap: 12, padding: "12px 14px", borderRadius: "var(--r-sm, 12px)", background: "var(--teal-soft, var(--ok-soft))", border: "1px solid color-mix(in oklab, var(--teal, var(--ok)) 35%, transparent)" }}>
